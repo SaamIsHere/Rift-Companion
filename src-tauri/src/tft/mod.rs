@@ -69,9 +69,13 @@ pub fn load_or_seed_meta_decks() -> Vec<TftMetaDeck> {
     let path = tft_meta_path();
     if path.exists() {
         if let Ok(content) = std::fs::read_to_string(&path) {
-            if let Ok(decks) = serde_json::from_str::<Vec<TftMetaDeck>>(&content) {
-                if !decks.is_empty() {
-                    return sanitize_decks(decks);
+            let is_legacy_set = content.contains("/img/set/18/")
+                || (content.contains("DA_18_") && !content.contains("/img/set/19/"));
+            if !is_legacy_set {
+                if let Ok(decks) = serde_json::from_str::<Vec<TftMetaDeck>>(&content) {
+                    if !decks.is_empty() {
+                        return sanitize_decks(decks);
+                    }
                 }
             }
         }

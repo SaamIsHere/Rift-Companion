@@ -67,8 +67,9 @@ pub struct Shared {
     pub settings: Arc<Mutex<Settings>>,
     /// Current LCU gameflow phase ("None", "ChampSelect", "GameStart", "InProgress", etc.)
     pub gameflow_phase: Arc<Mutex<String>>,
-    /// ID of the local player's ban action that has already been recorded for the current session
-    pub last_recorded_ban_action_id: Arc<Mutex<Option<i64>>>,
+    /// Per-session ban tracker preventing pick-order swaps from re-attributing
+    /// teammates' completed ban actions to the local player.
+    pub ban_tracker: Arc<Mutex<lcu::SessionBanTracker>>,
     /// Active in-game match ID tracked from gameflow session
     pub active_game_id: Arc<Mutex<Option<u64>>>,
     /// Guard to ensure only one post-game fetcher task runs at a time
@@ -149,7 +150,7 @@ pub fn run() {
         refresh_lock: Arc::new(tokio::sync::Mutex::new(())),
         settings: Arc::new(Mutex::new(settings)),
         gameflow_phase: Arc::new(Mutex::new("None".to_string())),
-        last_recorded_ban_action_id: Arc::new(Mutex::new(None)),
+        ban_tracker: Arc::new(Mutex::new(lcu::SessionBanTracker::default())),
         active_game_id: Arc::new(Mutex::new(None)),
         post_game_fetching: Arc::new(AtomicBool::new(false)),
         live_poller_running: Arc::new(AtomicBool::new(false)),

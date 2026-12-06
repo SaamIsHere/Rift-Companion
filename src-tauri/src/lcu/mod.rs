@@ -441,6 +441,93 @@ pub async fn run_watcher(app: AppHandle, shared: Shared) {
     }
 }
 
+/// Tracks completed ban actions within a single champ-select session so a
+/// pick-order swap (`localPlayerCellId` changing without rewriting historical
+/// `actorCellId`s) cannot re-attribute a teammate's completed ban to the player.
+#[derive(Debug, Default)]
+pub struct SessionBanTracker {
+    seen_session: bool,
+    local_ban_settled: bool,
+    foreign_completed_action_ids: std::collections::HashSet<i64>,
+}
+
+impl SessionBanTracker {
+    pub fn reset(&mut self) {
+        self.seen_session = false;
+        self.local_ban_settled = false;
+        self.foreign_completed_action_ids.clear();
+    }
+
+    /// Inspect a champ-select session snapshot and return `Some(champion_id)` at
+    /// most once per session when the local player's own ban completes.
+    pub fn observe_session(&mut self, session: &models::ChampSelectSession) -> Option<u32> {
+        let local_cell = session.local_player_cell_id;
+        if local_cell < 0 || !session.my_team.iter().any(|p| p.cell_id == local_cell) {
+            return None;
+        }
+
+        let mut has_any_ban = false;
+        let mut any_completed_ban = false;
+        let mut all_bans_completed = true;
+        let mut pick_or_reveal_active = false;
+
+        for a in session.actions.iter().flatten() {
+            if a.action_type == "ban" {
+                has_any_ban = true;
+                if a.completed {
+                    any_completed_ban = true;
+                    if a.actor_cell_id != local_cell {
+                        self.foreign_completed_action_ids.insert(a.id);
+                    }
+                } else {
+                    all_bans_completed = false;
+                }
+            } else if (a.action_type == "ten_bans_reveal" && a.completed)
+                || (a.action_type == "pick" && (a.completed || a.is_in_progress))
+            {
+                pick_or_reveal_active = true;
+            }
+        }
+
+        if !any_completed_ban {
+            self.local_ban_settled = false;
+            self.foreign_completed_action_ids.clear();
+            self.seen_session = true;
+            return None;
+        }
+
+        let first_observation = !self.seen_session;
+        self.seen_session = true;
+
+        // Attaching mid-draft after all bans are already completed and picks have
+        // started cannot safely distinguish pre-swap vs post-swap `actorCellId`s.
+        if first_observation && has_any_ban && all_bans_completed && pick_or_reveal_active {
+            self.local_ban_settled = true;
+            return None;
+        }
+
+        if self.local_ban_settled {
+            return None;
+        }
+
+        for a in session.actions.iter().flatten() {
+            if a.actor_cell_id == local_cell
+                && a.action_type == "ban"
+                && a.completed
+                && !self.foreign_completed_action_ids.contains(&a.id)
+            {
+                self.local_ban_settled = true;
+                if a.champion_id > 0 {
+                    return Some(a.champion_id as u32);
+                }
+                return None;
+            }
+        }
+
+        None
+    }
+}
+
 pub fn is_champ_select_session_uri(uri: &str) -> bool {
     uri.trim_end_matches('/') == "/lol-champ-select/v1/session"
 }
@@ -606,7 +693,7 @@ pub async fn check_liveclient_data(app: &AppHandle, shared: &Shared) -> bool {
 
 fn clear_session(app: &AppHandle, shared: &Shared) {
     *shared.latest_draft.lock().unwrap() = None;
-    *shared.last_recorded_ban_action_id.lock().unwrap() = None;
+    shared.ban_tracker.lock().unwrap().reset();
     shared.weights.lock().unwrap().mode = crate::engine::weights::ScoringMode::Default;
     shared.enemy_role_overrides.lock().unwrap().clear();
     shared.ally_role_overrides.lock().unwrap().clear();
@@ -757,27 +844,17 @@ fn handle_session(app: &AppHandle, shared: &Shared, data: serde_json::Value) {
         .filter(|p| !p.trim().is_empty());
 
     // Track local player's ban if completed in this session.
-    // Guard against missing/spectator cell IDs (-1) and verify local_cell belongs to my_team.
+    // Guards against missing/spectator cell IDs (-1), verifies local_cell belongs
+    // to my_team, and prevents pick-order swaps from attributing teammates' bans.
     let local_cell = session.local_player_cell_id;
-    let local_in_my_team = local_cell >= 0 && session.my_team.iter().any(|p| p.cell_id == local_cell);
-    if local_in_my_team {
-        for round in &session.actions {
-            for a in round {
-                if a.actor_cell_id == local_cell && a.action_type == "ban" && a.completed && a.champion_id > 0 {
-                    let action_id = a.id;
-                    let already_recorded = {
-                        let last = shared.last_recorded_ban_action_id.lock().unwrap();
-                        *last == Some(action_id)
-                    };
-                    if !already_recorded {
-                        *shared.last_recorded_ban_action_id.lock().unwrap() = Some(action_id);
-                        tracing::info!(champion_id = a.champion_id, action_id, local_cell, "recording completed player ban");
-                        let suggestions = crate::data::store::record_ban_for(active_puuid.as_deref(), a.champion_id as u32);
-                        let _ = app.emit("bans://updated", &suggestions);
-                    }
-                }
-            }
-        }
+    let recorded_champ = {
+        let mut tracker = shared.ban_tracker.lock().unwrap();
+        tracker.observe_session(&session)
+    };
+    if let Some(champion_id) = recorded_champ {
+        tracing::info!(champion_id, local_cell, "recording completed player ban");
+        let suggestions = crate::data::store::record_ban_for(active_puuid.as_deref(), champion_id);
+        let _ = app.emit("bans://updated", &suggestions);
     }
 
     let repo = shared.repo.lock().unwrap().clone();
@@ -1057,6 +1134,57 @@ mod tests {
         )
         .unwrap();
         assert_eq!(session.local_player_cell_id, -1);
+    }
+
+    #[test]
+    fn pick_order_swap_does_not_record_teammate_ban() {
+        let mut tracker = SessionBanTracker::default();
+
+        let make_session = |local_cell: i64, local_ban_done: bool, kat_done: bool, pick_started: bool| {
+            models::ChampSelectSession {
+                local_player_cell_id: local_cell,
+                my_team: vec![
+                    models::PlayerSlot { cell_id: 1, ..Default::default() },
+                    models::PlayerSlot { cell_id: 3, ..Default::default() },
+                ],
+                actions: vec![
+                    vec![
+                        models::Action {
+                            id: 1,
+                            actor_cell_id: 1,
+                            champion_id: if kat_done { 55 } else { 0 },
+                            completed: kat_done,
+                            is_in_progress: !kat_done,
+                            action_type: "ban".to_string(),
+                        },
+                        models::Action {
+                            id: 3,
+                            actor_cell_id: 3,
+                            champion_id: if local_ban_done { 412 } else { 0 },
+                            completed: local_ban_done,
+                            is_in_progress: !local_ban_done,
+                            action_type: "ban".to_string(),
+                        },
+                    ],
+                    vec![models::Action {
+                        id: 100,
+                        actor_cell_id: -1,
+                        champion_id: 0,
+                        completed: pick_started,
+                        is_in_progress: false,
+                        action_type: "ten_bans_reveal".to_string(),
+                    }],
+                ],
+                ..Default::default()
+            }
+        };
+
+        assert_eq!(tracker.observe_session(&make_session(3, false, true, false)), None);
+        assert_eq!(tracker.observe_session(&make_session(3, true, true, false)), Some(412));
+        // Accept pick-order swap: localPlayerCellId moves from 3 -> 1, historical action id 1 still has actorCellId 1 -> 55
+        assert_eq!(tracker.observe_session(&make_session(1, true, true, true)), None);
+        // New champ-select session with zero completed bans resets cleanly
+        assert_eq!(tracker.observe_session(&make_session(5, false, false, false)), None);
     }
 }
 

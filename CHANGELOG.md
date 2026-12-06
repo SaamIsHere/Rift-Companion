@@ -4,6 +4,25 @@ All notable changes to **Rift Companion** are documented in this file.
 
 ---
 
+## [0.3.3] - 2026-12-06
+
+### Highlights
+* **TFT Set 19 (Patch 19.1b) Full Overhaul:**
+  * Updated the OP.GG TFT crawler to parse Set 19's normalized `payload.tables` and `payload.value.comps` schema, restoring all 48 live Meta Comps across all tiers with automatic stale Set 18 local cache replacement.
+  * Updated all TFT assets to Set 19: 94 new Set 19 champion tiles (including 7-cost units and both K/DA & True Damage Akali variants), 50 trait icons, 139 updated items (updated stats/descriptions & all 22 new emblems), 345 Set 19 augments, and updated Set 19 search aliases.
+  * Updated the Emblem Guide optimizer (`SET19_EMBLEMS`, Set 19 champion/trait matrices, tank/unique traits, and Quick Select emblems) for Set 19 synergies.
+* **Redesigned TFT Item Workbench, Consistent Colors & Clean UI:**
+  * Redesigned the Item Builder into a two-column **Item Workbench & Simulator** (`1. Add Components` + live `Free on Bench` icon slots on the left; `2. Built Items` + `3. Craftable Now` compact grid on the right) with persistent empty states so the workflow is clear at a glance.
+  * Unified color coding across both the Item Builder and Augments tabs: **Base / Standard Items** match **Silver Augments** (slate/silver), **Artifact Items** match **Gold Augments** (gold/amber), and **Radiant Items** match **Prismatic Augments** (prismatic gradient).
+  * Removed the top-right type badge pills/icons from item catalog cards, switched catalog recipes to clean icon-only `[Component] + [Component]` indicators, and unified non-craftable labels to **Uncraftable**.
+  * Anchored Tier badge cards (`S`, `A`, `B`, `C`, `D`) in Meta Comps at the top of their section instead of sticking while scrolling an expanded comp.
+* **Accurate Personal Ban History Across Pick-Order Swaps:**
+  * Added `SessionBanTracker` to prevent Champ Select pick-order swaps (which reassign `localPlayerCellId` without updating `actorCellId` on already-completed ban actions) from attributing a teammate's ban to your personal recent bans, with guards for `"None"` bans, early swaps, and mid-draft reconnects.
+* **Top Navigation Bar Update Button Polish:**
+  * Replaced the pulsing green update dot badge in the top-right navigation bar with a clean, compact Download icon button.
+
+---
+
 ## [0.3.2] - 2026-11-27
 
 ### Highlights

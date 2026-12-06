@@ -101,10 +101,11 @@
   );
 
   function getUnitCost(unit: TftUnit): number {
-    return getTftChampionCost(unit.name, unit.cost);
+    return getTftChampionCost(unit.id || unit.name, unit.cost);
   }
 
   function getCostStroke(cost: number): string {
+    if (cost >= 5) return "#fbbf24"; // Amber / Gold
     switch (cost) {
       case 1:
         return "#94a3b8"; // Slate
@@ -114,8 +115,6 @@
         return "#3b82f6"; // Blue
       case 4:
         return "#c084fc"; // Purple
-      case 5:
-        return "#fbbf24"; // Amber / Gold
       default:
         return "#94a3b8";
     }

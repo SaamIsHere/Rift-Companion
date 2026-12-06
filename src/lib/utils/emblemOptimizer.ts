@@ -7,71 +7,82 @@ import {
 import set18ChampsRaw from "../data/set18_champions.json";
 import set18TraitsRaw from "../data/set18_traits.json";
 
-interface Set18ChampData {
+interface Set19ChampData {
   name: string;
   cost: number;
   traits: string[];
   apiName?: string;
+  imageUrl?: string;
 }
 
-interface Set18TraitData {
+interface Set19TraitData {
   name: string;
   apiName?: string;
   breakpoints: number[];
   icon?: string;
 }
 
-const SET18_CHAMPS: Record<string, Set18ChampData> = set18ChampsRaw as Record<string, Set18ChampData>;
-const SET18_TRAITS: Record<string, Set18TraitData> = set18TraitsRaw as Record<string, Set18TraitData>;
+const SET19_CHAMPS: Record<string, Set19ChampData> = set18ChampsRaw as Record<string, Set19ChampData>;
+const SET19_TRAITS: Record<string, Set19TraitData> = set18TraitsRaw as Record<string, Set19TraitData>;
 
 /**
  * Official Category Icons for Filter Buttons (Spatula, Frying Pan, Tome of Traits)
  */
 export const EMBLEM_CATEGORY_ICONS = {
-  spatula: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_Component_Spatula.png",
-  pan: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_Component_FryingPan.png",
+  spatula: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Component_Spatula.png",
+  pan: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Component_FryingPan.png",
   uncraftable:
     "https://raw.communitydragon.org/latest/game/assets/characters/tft5_emblemarmorykey/hud/tft5_emblemarmorykey_square.png",
 } as const;
 
 /**
- * Unique 1-unit personal traits that should NEVER grant synergy bonus points
+ * Unique 1-unit / special traits that should NEVER grant multi-unit synergy bonus points
  */
 const UNIQUE_PERSONAL_TRAITS = new Set([
-  "Avatar",
-  "Bounty Seeker",
-  "Old Growth",
-  "Monolith",
-  "Greenfather",
-  "Attuned",
-  "Apex Predator",
-  "Caustic",
-  "Thornmaiden",
-  "Emerald Aspect",
-  "Eclipse",
-  "Rival",
+  "Mystical Instrument",
+  "Freestyle",
+  "Country",
+  "Emo",
+  "One Monster Band",
+  "Record Mogul",
+  "Synthwave",
+  "Melodic Heart",
+  "Windblessed",
+  "Composer",
+  "8-Bit",
+  "Mariachi",
+  "Disco",
+  "Boy Band",
+  "Beat Master",
+  "Indie",
+  "Rising Star",
+  "Superstar",
+  "Producer",
+  "Hype Man",
+  "Tango",
+  "Goth",
 ]);
 
 /**
  * Frontline / Tank traits used to match tank emblems to frontline carriers
  */
 const TANK_TRAITS = new Set([
-  "Defender",
+  "Bodyguard",
+  "Frontman",
   "Juggernaut",
-  "Vanguard",
-  "Brawler",
-  "Elderwood",
 ]);
 
 /**
  * Champion name aliases used in deck data
  */
 const CHAMP_ALIAS_MAP: Record<string, string> = {
-  Sentry: "Pebbles",
-  GnarSmall: "Gnar",
-  CrimsonRaptor: "Mama Beak",
-  RekSai: "Rek'Sai",
-  KogMaw: "Kog'Maw",
+  Nunu: "Nunu & Willump",
+  Mundo: "Dr. Mundo",
+  "Dr Mundo": "Dr. Mundo",
+  Baron: "Baron Nashor",
+  TF: "Twisted Fate",
+  MF: "Miss Fortune",
+  Akali: "Akali (K/DA)",
 };
 
 export interface EmblemInfo {
@@ -85,166 +96,184 @@ export interface EmblemInfo {
 }
 
 /**
- * Authentic Set 18 Emblems (8 Spatula + 8 Frying Pan + 4 Uncraftable)
+ * Authentic Set 19 Emblems (8 Spatula + 8 Frying Pan + 6 Uncraftable)
  */
-export const SET18_EMBLEMS: EmblemInfo[] = [
+export const SET19_EMBLEMS: EmblemInfo[] = [
   // Spatula Emblems
   {
-    id: "fae_emblem",
-    name: "Fae Emblem",
-    trait: "Fae",
-    category: "spatula",
-    recipe: ["spatula", "bf_sword"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemFae.png",
-    description: "Holder gains the Fae trait. Fae units gain bonus Max Health and amplified ability effects.",
-  },
-  {
-    id: "elderwood_emblem",
-    name: "Elderwood Emblem",
-    trait: "Elderwood",
-    category: "spatula",
-    recipe: ["spatula", "chain_vest"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemElderwood.png",
-    description: "Holder gains the Elderwood trait. Grows every 2 seconds, gaining Armor, MR, AD, and AP.",
-  },
-  {
-    id: "blackthorn_emblem",
-    name: "Blackthorn Emblem",
-    trait: "Blackthorn",
-    category: "spatula",
-    recipe: ["spatula", "giants_belt"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemBlackthorn.png",
-    description: "Holder gains the Blackthorn trait. Summons an Ancient Corruptor after casting abilities.",
-  },
-  {
-    id: "blossom_emblem",
-    name: "Blossom Emblem",
-    trait: "Blossom",
-    category: "spatula",
-    recipe: ["spatula", "needlessly_large_rod"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemBlossom.png",
-    description: "Holder gains the Blossom trait. Grants teamwide healing and bonus Ability Power.",
-  },
-  {
-    id: "sprykin_emblem",
-    name: "Sprykin Emblem",
-    trait: "Sprykin",
-    category: "spatula",
-    recipe: ["spatula", "negatron_cloak"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemSprykin.png",
-    description: "Holder gains the Sprykin trait. Grants a shield and bonus movement speed at combat start.",
-  },
-  {
-    id: "inferno_emblem",
-    name: "Inferno Emblem",
-    trait: "Inferno",
-    category: "spatula",
-    recipe: ["spatula", "recurve_bow"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemInferno.png",
-    description: "Holder gains the Inferno trait. Attacks and spells ignite targets, dealing burn damage and granting AP.",
-  },
-  {
-    id: "lunar_emblem",
-    name: "Lunar Emblem",
-    trait: "Lunar",
+    id: "beach_pop_emblem",
+    name: "Beach Pop Emblem",
+    trait: "Beach Pop",
     category: "spatula",
     recipe: ["spatula", "tear_of_the_goddess"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemLunar.png",
-    description: "Holder gains the Lunar trait. Every lunar cycle grants massive teamwide combat buffs.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Oceansong19_Emblem.png",
+    description: "The holder gains the Beach Pop trait.",
   },
   {
-    id: "primal_emblem",
-    name: "Primal Emblem",
-    trait: "Primal",
+    id: "classical_emblem",
+    name: "Classical Emblem",
+    trait: "Classical",
+    category: "spatula",
+    recipe: ["spatula", "recurve_bow"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Virtuosos19_Emblem.png",
+    description: "The holder gains the Classical trait. Enemies hit by their Ability are Captivated for 3 seconds. Captivated enemies grant bonuses to Classical champions.",
+  },
+  {
+    id: "heartsteel_emblem",
+    name: "Heartsteel Emblem",
+    trait: "Heartsteel",
+    category: "spatula",
+    recipe: ["spatula", "chain_vest"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Heartsteel19_Emblem.png",
+    description: "The holder gains the Heartsteel trait. Bias Effect: Gain 125% of every Heartsteel bonus.",
+  },
+  {
+    id: "illbeats_emblem",
+    name: "IllBeats Emblem",
+    trait: "Illbeats",
+    category: "spatula",
+    recipe: ["spatula", "giants_belt"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_IllBeats19_Emblem.png",
+    description: "The holder gains the IllBeats trait.",
+  },
+  {
+    id: "ionic_spark_emblem",
+    name: "Ionic Spark Emblem",
+    trait: "Ionic Spark",
+    category: "spatula",
+    recipe: ["spatula", "negatron_cloak"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_IonicSpark19_Emblem.png",
+    description: "The holder gains the Ionic Spark trait.",
+  },
+  {
+    id: "k_da_emblem",
+    name: "K/DA Emblem",
+    trait: "K/DA",
+    category: "spatula",
+    recipe: ["spatula", "needlessly_large_rod"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_KDA19_Emblem.png",
+    description: "The holder gains the K/DA trait.",
+  },
+  {
+    id: "pentakill_emblem",
+    name: "Pentakill Emblem",
+    trait: "Pentakill",
+    category: "spatula",
+    recipe: ["spatula", "bf_sword"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Pentakill19_Emblem.png",
+    description: "The holder gains the Pentakill trait.",
+  },
+  {
+    id: "rock_emblem",
+    name: "Rock Emblem",
+    trait: "Rock",
     category: "spatula",
     recipe: ["spatula", "sparring_gloves"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemPrimal.png",
-    description: "Holder gains the Primal trait. Transforms into a primal beast with bonus Physical Damage.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_DemonVision19_Emblem.png",
+    description: "The holder gains the Rock trait.",
   },
 
   // Frying Pan Emblems
   {
-    id: "hunter_emblem",
-    name: "Hunter Emblem",
-    trait: "Hunter",
-    category: "pan",
-    recipe: ["frying_pan", "bf_sword"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemHunter.png",
-    description: "Holder gains the Hunter trait. Periodically fires coordinated volleys at lowest-health enemies.",
-  },
-  {
-    id: "vanguard_emblem",
-    name: "Vanguard Emblem",
-    trait: "Vanguard",
-    category: "pan",
-    recipe: ["frying_pan", "chain_vest"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemVanguard.png",
-    description: "Holder gains the Vanguard trait. Grants massive bonus Armor and Magic Resist.",
-  },
-  {
-    id: "brawler_emblem",
-    name: "Brawler Emblem",
-    trait: "Brawler",
-    category: "pan",
-    recipe: ["frying_pan", "giants_belt"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemBrawler.png",
-    description: "Holder gains the Brawler trait. Grants percent bonus Max Health to the entire team.",
-  },
-  {
-    id: "spellweaver_emblem",
-    name: "Spellweaver Emblem",
-    trait: "Spellweaver",
+    id: "arcanist_emblem",
+    name: "Arcanist Emblem",
+    trait: "Arcanist",
     category: "pan",
     recipe: ["frying_pan", "needlessly_large_rod"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemSpellweaver.png",
-    description: "Holder gains the Spellweaver trait. Stacks AP whenever any ally casts an ability.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Arcanist19_Emblem.png",
+    description: "The holder gains the Arcanist trait. Gain 10 Mana on kill.",
   },
   {
-    id: "ravager_emblem",
-    name: "Ravager Emblem",
-    trait: "Ravager",
+    id: "bodyguard_emblem",
+    name: "Bodyguard Emblem",
+    trait: "Bodyguard",
     category: "pan",
-    recipe: ["frying_pan", "negatron_cloak"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemSlayer.png",
-    description: "Holder gains the Ravager trait. Grants Omnivamp and bonus damage against low-health enemies.",
+    recipe: ["frying_pan", "chain_vest"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Bodyguard19_Emblem.png",
+    description: "The holder gains the Bodyguard trait. Gain Attack Damage equal to 20% of total Armor and Ability Power equal to 20% of total Magic Resist.",
   },
   {
-    id: "rapidfire_emblem",
-    name: "Rapidfire Emblem",
-    trait: "Rapidfire",
+    id: "frontman_emblem",
+    name: "Frontman Emblem",
+    trait: "Frontman",
     category: "pan",
-    recipe: ["frying_pan", "recurve_bow"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemRapidfire.png",
-    description: "Holder gains the Rapidfire trait. Stacks Attack Speed on basic attacks.",
+    recipe: ["frying_pan", "giants_belt"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Frontman19_Emblem.png",
+    description: "The holder gains the Frontman trait. Every 5 seconds, the next attack deals 12% of the holder's max Health as magic damage.",
   },
   {
-    id: "invoker_emblem",
-    name: "Invoker Emblem",
-    trait: "Invoker",
+    id: "hitmaker_emblem",
+    name: "Hitmaker Emblem",
+    trait: "Hitmaker",
+    category: "pan",
+    recipe: ["frying_pan", "bf_sword"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Hitmaker19_Emblem.png",
+    description: "The holder gains the Hitmaker trait. Become an additional Big Shot.",
+  },
+  {
+    id: "prodigy_emblem",
+    name: "Prodigy Emblem",
+    trait: "Prodigy",
     category: "pan",
     recipe: ["frying_pan", "tear_of_the_goddess"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemInvoker.png",
-    description: "Holder gains the Invoker trait. Restores Mana to the entire team every 3 seconds.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/TFT_Emblem_CHANGEME.png",
+    description: "The holder gains the Prodigy trait. On cast, gain 1% max Health for every 10 Mana spent.",
   },
   {
-    id: "executioner_emblem",
-    name: "Executioner Emblem",
-    trait: "Executioner",
+    id: "renegade_emblem",
+    name: "Renegade Emblem",
+    trait: "Renegade",
     category: "pan",
     recipe: ["frying_pan", "sparring_gloves"],
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemExecutioner.png",
-    description: "Holder gains the Executioner trait. Spells can critically strike with bonus Critical Damage.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Renegade19_Emblem.png",
+    description: "The holder gains the Renegade trait. Critical Strikes have a 50% chance to deal 40% bonus Critical Strike Damage.",
+  },
+  {
+    id: "slayer_emblem",
+    name: "Slayer Emblem",
+    trait: "Slayer",
+    category: "pan",
+    recipe: ["frying_pan", "negatron_cloak"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Mosher19_Emblem.png",
+    description: "The holder gains the Slayer trait. Deal up to 40% more damage to enemies based on their missing Health.",
+  },
+  {
+    id: "swiftstriker_emblem",
+    name: "Swiftstriker Emblem",
+    trait: "Swiftstriker",
+    category: "pan",
+    recipe: ["frying_pan", "recurve_bow"],
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Swiftstriker19_Emblem.png",
+    description: "The holder gains the Swiftstriker trait. Attacks deal stage-scaling bonus true damage. Damage increases based on Stage.",
   },
 
   // Uncraftable Emblems
   {
-    id: "defender_emblem",
-    name: "Defender Emblem",
-    trait: "Defender",
+    id: "choreographer_emblem",
+    name: "Choreographer Emblem",
+    trait: "Choreographer",
     category: "uncraftable",
     recipe: null,
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemDefender.png",
-    description: "Holder gains the Defender trait. Grants bonus Armor and taunts nearby enemies at combat start.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Choreographer19_Emblem.png",
+    description: "The holder gains the Choreographer trait and an additional bonus based on if they're placed in the front 2 rows or back 2 rows. Front: 25% increased healing and shielding. Back: 20% Attack Speed and additional movement speed. Elusive - Cannot be crafted.",
+  },
+  {
+    id: "hyperpop_emblem",
+    name: "Hyperpop Emblem",
+    trait: "Hyperpop",
+    category: "uncraftable",
+    recipe: null,
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-trait/hyperpop.svg",
+    description: "The holder gains the Hyperpop trait. Elusive - Cannot be crafted.",
+  },
+  {
+    id: "jazz_emblem",
+    name: "Jazz Emblem",
+    trait: "Jazz",
+    category: "uncraftable",
+    recipe: null,
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Jazz19_Emblem.png",
+    description: "The holder gains the Jazz trait. Elusive - Cannot be crafted.",
   },
   {
     id: "juggernaut_emblem",
@@ -252,31 +281,31 @@ export const SET18_EMBLEMS: EmblemInfo[] = [
     trait: "Juggernaut",
     category: "uncraftable",
     recipe: null,
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemJuggernaut.png",
-    description: "Holder gains the Juggernaut trait. Grants damage reduction that scales as Health drops.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Juggernaut19_Emblem.png",
+    description: "The holder gains the Juggernaut trait and becomes unstoppable. They also gain 5% Damage Amp per 1,000 max Health. Elusive - Cannot be crafted.",
   },
   {
-    id: "coven_emblem",
-    name: "Coven Emblem",
-    trait: "Coven",
+    id: "manager_emblem",
+    name: "Manager Emblem",
+    trait: "Manager",
     category: "uncraftable",
     recipe: null,
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemCoven.png",
-    description: "Holder gains the Coven trait. Selects a Coven Leader and feeds her Mana and bonus AP.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_Manager19_Emblem.png",
+    description: "The holder gains the Manager trait. On cast, grant the ally in the Spotlight Hex 20% of Mana spent. Elusive - Cannot be crafted.",
   },
   {
-    id: "flora_fatalis_emblem",
-    name: "Flora Fatalis Emblem",
-    trait: "Flora Fatalis",
+    id: "true_damage_emblem",
+    name: "True Damage Emblem",
+    trait: "True Damage",
     category: "uncraftable",
     recipe: null,
-    icon: "https://c-tft-api.op.gg/img/set/18/tft-item/DA_18_EmblemFloraFatalis.png",
-    description: "Holder gains the Flora Fatalis trait. Summons grasping vines and thorns onto the hexes.",
+    icon: "https://c-tft-api.op.gg/img/set/19/tft-item/DA_TrueDamage19_Emblem.png",
+    description: "The holder gains the True Damage trait. Elusive - Cannot be crafted.",
   },
 ];
 
 export function getEmblemById(id: string): EmblemInfo | undefined {
-  return SET18_EMBLEMS.find((e) => e.id === id || e.id === `${id}_emblem`);
+  return SET19_EMBLEMS.find((e) => e.id === id || e.id === `${id}_emblem`);
 }
 
 /**
@@ -295,12 +324,16 @@ export function hasNativeEmblem(deck: TftMetaDeck): boolean {
   return false;
 }
 
-function lookupChampData(name: string): Set18ChampData | null {
-  if (SET18_CHAMPS[name]) return SET18_CHAMPS[name];
+function lookupChampData(name: string, apiId?: string): Set19ChampData | null {
+  if (apiId) {
+    const byApi = Object.values(SET19_CHAMPS).find((c) => c.apiName === apiId);
+    if (byApi) return byApi;
+  }
+  if (SET19_CHAMPS[name]) return SET19_CHAMPS[name];
   const alias = CHAMP_ALIAS_MAP[name];
-  if (alias && SET18_CHAMPS[alias]) return SET18_CHAMPS[alias];
+  if (alias && SET19_CHAMPS[alias]) return SET19_CHAMPS[alias];
   const clean = name.toLowerCase().replace(/[^a-z]/g, "");
-  for (const [k, v] of Object.entries(SET18_CHAMPS)) {
+  for (const [k, v] of Object.entries(SET19_CHAMPS)) {
     if (k.toLowerCase().replace(/[^a-z]/g, "") === clean) {
       return v;
     }
@@ -308,57 +341,48 @@ function lookupChampData(name: string): Set18ChampData | null {
   return null;
 }
 
-function getCanonicalChampKey(name: string): string {
-  if (name.startsWith("Lux")) return "Lux";
-  const c = lookupChampData(name);
+function getCanonicalChampKey(name: string, apiId?: string): string {
+  const c = lookupChampData(name, apiId);
   return c ? c.name : name;
 }
 
-export function getChampTraits(name: string): string[] {
-  const c = lookupChampData(name);
+export function getChampTraits(name: string, apiId?: string): string[] {
+  const c = lookupChampData(name, apiId);
   return c ? c.traits : [];
 }
 
 /**
  * Returns exact trait count contributions for a champion.
- * Handles Lux's Avatar mechanic (+2 to her origin trait) and Elder Dragon's Apex Predator (+2 Riftbeast).
  */
-export function getChampTraitContributions(name: string): Record<string, number> {
-  const c = lookupChampData(name);
+export function getChampTraitContributions(name: string, apiId?: string): Record<string, number> {
+  const c = lookupChampData(name, apiId);
   if (!c) return {};
-  const isAvatar = c.traits.includes("Avatar");
-  const isApex = c.traits.includes("Apex Predator");
   const map: Record<string, number> = {};
   for (const t of c.traits) {
-    if (isAvatar && t !== "Avatar") {
-      map[t] = 2;
-    } else if (isApex && t === "Riftbeast") {
-      map[t] = 2;
-    } else {
-      map[t] = 1;
-    }
+    map[t] = 1;
   }
   return map;
 }
 
-export function getChampCost(name: string): number {
-  const c = lookupChampData(name);
+export function getChampCost(name: string, apiId?: string): number {
+  const c = lookupChampData(name, apiId);
   if (c?.cost) return c.cost;
-  return getTftChampionCost(name, 3);
+  return getTftChampionCost(apiId || name, 3);
 }
 
 export function isPersonalTrait(traitName: string): boolean {
   if (UNIQUE_PERSONAL_TRAITS.has(traitName)) return true;
-  const t = SET18_TRAITS[traitName];
+  const t = SET19_TRAITS[traitName];
   if (t && t.breakpoints.length === 1 && t.breakpoints[0] === 1) return true;
+  if (t && t.breakpoints.length === 0) return true;
   return false;
 }
 
 export function getTraitBreakpoints(traitName: string): number[] {
-  const direct = SET18_TRAITS[traitName];
+  const direct = SET19_TRAITS[traitName];
   if (direct?.breakpoints?.length) return direct.breakpoints;
   const clean = traitName.toLowerCase().replace(/[\s-]/g, "");
-  for (const [k, v] of Object.entries(SET18_TRAITS)) {
+  for (const [k, v] of Object.entries(SET19_TRAITS)) {
     if (k.toLowerCase().replace(/[\s-]/g, "") === clean) {
       return v.breakpoints;
     }
@@ -452,12 +476,12 @@ export interface AdaptedComp {
 }
 
 function calculateBoardTraitCounts(
-  unitNames: string[],
+  units: { name: string; id?: string }[],
   emblems: EmblemInfo[] = []
 ): Record<string, number> {
   const counts: Record<string, number> = {};
-  for (const name of unitNames) {
-    const contrib = getChampTraitContributions(name);
+  for (const u of units) {
+    const contrib = getChampTraitContributions(u.name, u.id);
     for (const [tr, val] of Object.entries(contrib)) {
       counts[tr] = (counts[tr] || 0) + val;
     }
@@ -475,21 +499,21 @@ function calculateBoardTraitCounts(
  * 3. A champion can NEVER hold two emblems of the same trait!
  */
 function canUnitHoldEmblem(
-  unit: { name: string; items?: unknown[] },
+  unit: { name: string; id?: string; items?: unknown[] },
   emblem: EmblemInfo,
   alreadyEquipped: EmblemInfo[]
 ): boolean {
   const currentItemsCount = (unit.items ? unit.items.length : 0) + alreadyEquipped.length;
   if (currentItemsCount >= 3) return false;
 
-  const innateTraits = getChampTraits(unit.name);
+  const innateTraits = getChampTraits(unit.name, unit.id);
   if (innateTraits.includes(emblem.trait)) return false;
   if (alreadyEquipped.some((e) => e.trait === emblem.trait)) return false;
   return true;
 }
 
-function isFrontlineUnit(u: { name: string; cell?: { x: number; y: number } }): boolean {
-  const tr = getChampTraits(u.name);
+function isFrontlineUnit(u: { name: string; id?: string; cell?: { x: number; y: number } }): boolean {
+  const tr = getChampTraits(u.name, u.id);
   if (tr.some((t) => TANK_TRAITS.has(t))) return true;
   if (u.cell && u.cell.y >= 3) return true;
   return false;
@@ -500,7 +524,7 @@ function isFrontlineUnit(u: { name: string; cell?: { x: number; y: number } }): 
  * Returns null if any emblem cannot be legally equipped!
  */
 function assignEmblemsToUnits(
-  units: { name: string; is_carry?: boolean; items?: unknown[]; cell?: { x: number; y: number }; image_url?: string }[],
+  units: { name: string; id?: string; is_carry?: boolean; items?: unknown[]; cell?: { x: number; y: number }; image_url?: string }[],
   emblems: EmblemInfo[],
   preferredHolderNames: string[] = []
 ): EmblemHolderAssignment[] | null {
@@ -643,8 +667,7 @@ export function optimizeCompsForEmblems(
   const candidates: AdaptedComp[] = [];
 
   for (const deck of eligibleDecks) {
-    const unitNames = deck.units.map((u) => u.name);
-    const baseCounts = calculateBoardTraitCounts(unitNames, []);
+    const baseCounts = calculateBoardTraitCounts(deck.units, []);
 
     // Check affinity: deck must naturally run at least 1 unit of a selected emblem trait
     // and reach its minimum breakpoint with the selected emblems
@@ -668,7 +691,7 @@ export function optimizeCompsForEmblems(
     // =========================================================================
     const noCutAssignments = assignEmblemsToUnits(deck.units, emblems);
     if (noCutAssignments) {
-      const finalCounts = calculateBoardTraitCounts(unitNames, emblems);
+      const finalCounts = calculateBoardTraitCounts(deck.units, emblems);
       let allEmblemsActive = true;
       for (const tr of uniqueEmblemTraits) {
         if (getActiveBreakpoint(finalCounts[tr] || 0, getTraitBreakpoints(tr)) === 0) {
@@ -688,7 +711,7 @@ export function optimizeCompsForEmblems(
 
         const adaptedUnits: AdaptedUnit[] = deck.units.map((u) => ({
           name: u.name,
-          cost: getChampCost(u.name),
+          cost: getChampCost(u.name, u.id),
           image_url: u.image_url || getTftChampionIcon(u.id || u.name),
           is_carry: Boolean(u.is_carry),
           items: u.items || [],
@@ -715,18 +738,17 @@ export function optimizeCompsForEmblems(
 
     // Identify low-cost non-carry units that can be cut (cost <= 3, not main carry)
     const cuttableUnits = deck.units.filter((u) => {
-      const cost = getChampCost(u.name);
+      const cost = getChampCost(u.name, u.id);
       const isCarry = u.is_carry || (u.items && u.items.length >= 2);
       return cost <= 3 && !isCarry;
     });
 
     const existingCanonKeys = new Set(
-      deck.units.map((u) => getCanonicalChampKey(u.name))
+      deck.units.map((u) => getCanonicalChampKey(u.name, u.id))
     );
-    const flexPool = Object.entries(SET18_CHAMPS).filter(([name, data]) => {
+    const flexPool = Object.entries(SET19_CHAMPS).filter(([name, data]) => {
       if (data.cost < 4) return false;
-      if (existingCanonKeys.has(getCanonicalChampKey(name))) return false;
-      if (name === "Lux") return false;
+      if (existingCanonKeys.has(getCanonicalChampKey(name, data.apiName))) return false;
       return true;
     });
 
@@ -739,28 +761,19 @@ export function optimizeCompsForEmblems(
       const remainingUnits = deck.units.filter((u) => u.name !== cutUnit.name);
 
       for (const [addName, addData] of flexPool) {
+        const addImg = addData.imageUrl || getTftChampionIcon(addData.apiName || addName);
         const testBoardUnits = [
           ...remainingUnits,
           {
+            id: addData.apiName,
             name: addName,
             cost: addData.cost,
             is_carry: addData.cost >= 5,
             items: [],
-            image_url: getTftChampionIcon(addName),
+            image_url: addImg,
           },
         ];
-        const testUnitNames = testBoardUnits.map((u) => u.name);
-        const finalCounts = calculateBoardTraitCounts(testUnitNames, emblems);
-
-        // Strict Lux validation: Lux's +2 addition MUST land EXACTLY on an active breakpoint threshold!
-        // No ungerade/wasteful numbers (e.g. Solar 4 when threshold is 3, or Blossom 4 when threshold is 3,5)
-        if (addName.startsWith("Lux (")) {
-          const luxTrait = addData.traits.find((t) => t !== "Avatar");
-          if (!luxTrait) continue;
-          const bp = getTraitBreakpoints(luxTrait);
-          const finalCount = finalCounts[luxTrait] || 0;
-          if (!bp.includes(finalCount)) continue;
-        }
+        const finalCounts = calculateBoardTraitCounts(testBoardUnits, emblems);
 
         // Rule 1: All selected emblems MUST be active
         let allActive = true;
@@ -798,7 +811,7 @@ export function optimizeCompsForEmblems(
           matchedTraitsCount
         );
 
-        const cutCost = getChampCost(cutUnit.name);
+        const cutCost = getChampCost(cutUnit.name, cutUnit.id);
         const costDiff = addData.cost - cutCost;
         if (!realSynergyGain && costDiff < 3) continue;
 
@@ -809,7 +822,7 @@ export function optimizeCompsForEmblems(
               return {
                 name: addName,
                 cost: addData.cost,
-                image_url: getTftChampionIcon(addName),
+                image_url: addImg,
                 is_carry: addData.cost >= 5,
                 items: [],
                 emblemsEquipped: assignments
@@ -820,7 +833,7 @@ export function optimizeCompsForEmblems(
             }
             return {
               name: u.name,
-              cost: getChampCost(u.name),
+              cost: getChampCost(u.name, u.id),
               image_url: u.image_url || getTftChampionIcon(u.id || u.name),
               is_carry: Boolean(u.is_carry),
               items: u.items || [],
@@ -842,14 +855,14 @@ export function optimizeCompsForEmblems(
               {
                 name: cutUnit.name,
                 cost: cutCost,
-                image_url: cutUnit.image_url || getTftChampionIcon(cutUnit.name),
+                image_url: cutUnit.image_url || getTftChampionIcon(cutUnit.id || cutUnit.name),
               },
             ],
             additions: [
               {
                 name: addName,
                 cost: addData.cost,
-                image_url: getTftChampionIcon(addName),
+                image_url: addImg,
                 traits: addData.traits.filter((t) => !isPersonalTrait(t)),
               },
             ],
@@ -867,15 +880,9 @@ export function optimizeCompsForEmblems(
     if (cuttableUnits.length >= 2) {
       let best2Swap: AdaptedVariant | null = null;
       const topFlex = flexPool
-        .filter(([name, data]) => {
-          if (name.startsWith("Lux (")) {
-            const luxTrait = data.traits.find((t) => t !== "Avatar");
-            return Boolean(luxTrait && (baseCounts[luxTrait] || 0) >= 2);
-          }
-          return data.traits.some(
-            (t) => !isPersonalTrait(t) && (baseCounts[t] || 0) >= 1
-          );
-        })
+        .filter(([_name, data]) =>
+          data.traits.some((t) => !isPersonalTrait(t) && (baseCounts[t] || 0) >= 1)
+        )
         .slice(0, 12);
 
       for (let i = 0; i < cuttableUnits.length; i++) {
@@ -890,43 +897,32 @@ export function optimizeCompsForEmblems(
             for (let b = a + 1; b < topFlex.length; b++) {
               const [add1Name, add1Data] = topFlex[a];
               const [add2Name, add2Data] = topFlex[b];
-              if (getCanonicalChampKey(add1Name) === getCanonicalChampKey(add2Name)) {
+              if (getCanonicalChampKey(add1Name, add1Data.apiName) === getCanonicalChampKey(add2Name, add2Data.apiName)) {
                 continue;
               }
+              const add1Img = add1Data.imageUrl || getTftChampionIcon(add1Data.apiName || add1Name);
+              const add2Img = add2Data.imageUrl || getTftChampionIcon(add2Data.apiName || add2Name);
 
               const testBoardUnits = [
                 ...remainingUnits,
                 {
+                  id: add1Data.apiName,
                   name: add1Name,
                   cost: add1Data.cost,
                   is_carry: add1Data.cost >= 5,
                   items: [],
-                  image_url: getTftChampionIcon(add1Name),
+                  image_url: add1Img,
                 },
                 {
+                  id: add2Data.apiName,
                   name: add2Name,
                   cost: add2Data.cost,
                   is_carry: add2Data.cost >= 5,
                   items: [],
-                  image_url: getTftChampionIcon(add2Name),
+                  image_url: add2Img,
                 },
               ];
-              const testUnitNames = testBoardUnits.map((u) => u.name);
-              const finalCounts = calculateBoardTraitCounts(testUnitNames, emblems);
-
-              // Strict Lux validation for both units
-              if (add1Name.startsWith("Lux (")) {
-                const luxTrait = add1Data.traits.find((t) => t !== "Avatar");
-                if (!luxTrait || !getTraitBreakpoints(luxTrait).includes(finalCounts[luxTrait] || 0)) {
-                  continue;
-                }
-              }
-              if (add2Name.startsWith("Lux (")) {
-                const luxTrait = add2Data.traits.find((t) => t !== "Avatar");
-                if (!luxTrait || !getTraitBreakpoints(luxTrait).includes(finalCounts[luxTrait] || 0)) {
-                  continue;
-                }
-              }
+              const finalCounts = calculateBoardTraitCounts(testBoardUnits, emblems);
 
               let allActive = true;
               for (const tr of uniqueEmblemTraits) {
@@ -968,8 +964,8 @@ export function optimizeCompsForEmblems(
                 );
               if (!realSynergyGain) continue;
 
-              const cut1Cost = getChampCost(cut1.name);
-              const cut2Cost = getChampCost(cut2.name);
+              const cut1Cost = getChampCost(cut1.name, cut1.id);
+              const cut2Cost = getChampCost(cut2.name, cut2.id);
               const costDiff = add1Data.cost + add2Data.cost - (cut1Cost + cut2Cost);
               const swap2Score = synScore + costDiff * 5;
 
@@ -979,7 +975,7 @@ export function optimizeCompsForEmblems(
                     return {
                       name: add1Name,
                       cost: add1Data.cost,
-                      image_url: getTftChampionIcon(add1Name),
+                      image_url: add1Img,
                       is_carry: add1Data.cost >= 5,
                       items: [],
                       emblemsEquipped: assignments
@@ -992,7 +988,7 @@ export function optimizeCompsForEmblems(
                     return {
                       name: add2Name,
                       cost: add2Data.cost,
-                      image_url: getTftChampionIcon(add2Name),
+                      image_url: add2Img,
                       is_carry: add2Data.cost >= 5,
                       items: [],
                       emblemsEquipped: assignments
@@ -1003,7 +999,7 @@ export function optimizeCompsForEmblems(
                   }
                   return {
                     name: u.name,
-                    cost: getChampCost(u.name),
+                    cost: getChampCost(u.name, u.id),
                     image_url: u.image_url || getTftChampionIcon(u.id || u.name),
                     is_carry: Boolean(u.is_carry),
                     items: u.items || [],
@@ -1025,25 +1021,25 @@ export function optimizeCompsForEmblems(
                     {
                       name: cut1.name,
                       cost: cut1Cost,
-                      image_url: cut1.image_url || getTftChampionIcon(cut1.name),
+                      image_url: cut1.image_url || getTftChampionIcon(cut1.id || cut1.name),
                     },
                     {
                       name: cut2.name,
                       cost: cut2Cost,
-                      image_url: cut2.image_url || getTftChampionIcon(cut2.name),
+                      image_url: cut2.image_url || getTftChampionIcon(cut2.id || cut2.name),
                     },
                   ],
                   additions: [
                     {
                       name: add1Name,
                       cost: add1Data.cost,
-                      image_url: getTftChampionIcon(add1Name),
+                      image_url: add1Img,
                       traits: add1Data.traits.filter((t) => !isPersonalTrait(t)),
                     },
                     {
                       name: add2Name,
                       cost: add2Data.cost,
-                      image_url: getTftChampionIcon(add2Name),
+                      image_url: add2Img,
                       traits: add2Data.traits.filter((t) => !isPersonalTrait(t)),
                     },
                   ],
@@ -1108,8 +1104,6 @@ function buildAdaptedTraits(
     const bp = getTraitBreakpoints(traitName);
     const tier = getTraitTier(count, bp);
     if (!tier) continue;
-    // Ignore 1-count Flora Fatalis as a team trait unless >= 2
-    if (traitName === "Flora Fatalis" && count < 2) continue;
 
     const prevCount = baseCounts[traitName] || 0;
     const prevBp = getActiveBreakpoint(prevCount, bp);

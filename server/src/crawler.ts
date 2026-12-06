@@ -1190,86 +1190,103 @@ export async function saveDataset(dataDir, result) {
 }
 
 /**
- * Known Set 18 champions map with their costs and clean names.
+ * Known Set 19 champions map with their costs, clean names, and official tile URLs.
  */
-export const TFT_SET18_CHAMPIONS: Record<string, { name: string; cost: number }> = {
-  // 1-Cost
-  DA_18_Akali_AD: { name: "Akali", cost: 1 },
-  DA_18_Camille: { name: "Camille", cost: 1 },
-  DA_18_Ornn: { name: "Ornn", cost: 1 },
-  DA_18_RekSai: { name: "RekSai", cost: 1 },
-  DA_18_Varus: { name: "Varus", cost: 1 },
-  DA_18_Veigar: { name: "Veigar", cost: 1 },
-  DA_18_Xayah: { name: "Xayah", cost: 1 },
-  DA_18_Leona: { name: "Leona", cost: 1 },
-  DA_Cinderling18: { name: "Cinderling", cost: 1 },
-  DA_18_Yorick: { name: "Yorick", cost: 1 },
-  DA_Karma18: { name: "Karma", cost: 1 },
-  DA_18_Kobuko: { name: "Kobuko", cost: 1 },
-  DA_18_Rakan: { name: "Rakan", cost: 1 },
-  DA_18_Sentry: { name: "Sentry", cost: 1 },
-  DA_Elderwood18_Lifeblossom: { name: "Lifeblossom", cost: 1 },
-
-  // 2-Cost
-  DA_18_Alistar: { name: "Alistar", cost: 2 },
-  DA_18_Caitlyn: { name: "Caitlyn", cost: 2 },
-  DA_18_Elise: { name: "Elise", cost: 2 },
-  DA_18_Kayle: { name: "Kayle", cost: 2 },
-  DA_18_LeBlanc: { name: "LeBlanc", cost: 2 },
-  DA_Murkwolf18: { name: "Murkwolf", cost: 2 },
-  DA_Scuttlecrab18: { name: "Scuttlecrab", cost: 2 },
-  DA_18_Sejuani: { name: "Sejuani", cost: 2 },
-  DA_18_Teemo: { name: "Teemo", cost: 2 },
-  DA_18_Warwick: { name: "Warwick", cost: 2 },
-  DA_18_Yunara: { name: "Yunara", cost: 2 },
-  DA_18_Shen: { name: "Shen", cost: 2 },
-  DA_Gromp18_AP: { name: "Gromp", cost: 2 },
-  DA_Elderwood18_StonebarkTree: { name: "Stonebark", cost: 2 },
-
-  // 3-Cost
-  DA_18_Azir: { name: "Azir", cost: 3 },
-  DA_18_Cassiopeia: { name: "Cassiopeia", cost: 3 },
-  DA_18_Diana: { name: "Diana", cost: 3 },
-  DA_Fiddlesticks18: { name: "Fiddlesticks", cost: 3 },
-  DA_18_Hecarim: { name: "Hecarim", cost: 3 },
-  DA_18_KhaZix: { name: "Kha'Zix", cost: 3 },
-  DA_Krug18: { name: "Krug", cost: 3 },
-  DA_18_MasterYi_AD: { name: "Master Yi", cost: 3 },
-  DA_18_Rammus: { name: "Rammus", cost: 3 },
-  DA_18_Rengar: { name: "Rengar", cost: 3 },
-  DA_18_Tristana: { name: "Tristana", cost: 3 },
-  DA_Vi18: { name: "Vi", cost: 3 },
-  DA_KogMaw18_AD: { name: "KogMaw", cost: 3 },
-  DA_CrimsonRaptor18: { name: "CrimsonRaptor", cost: 3 },
-
-  // 4-Cost
-  DA_18_Ahri: { name: "Ahri", cost: 4 },
-  DA_Amumu18: { name: "Amumu", cost: 4 },
-  DA_18_Aphelios: { name: "Aphelios", cost: 4 },
-  DA_Brambleback18: { name: "Brambleback", cost: 4 },
-  DA_18_Ezreal: { name: "Ezreal", cost: 4 },
-  DA_18_Lillia: { name: "Lillia", cost: 4 },
-  DA_18_Malphite: { name: "Malphite", cost: 4 },
-  DA_18_Morgana: { name: "Morgana", cost: 4 },
-  DA_Nidalee18_AP: { name: "Nidalee", cost: 4 },
-  DA_Sentinel18: { name: "Sentinel", cost: 4 },
-  DA_18_Sett: { name: "Sett", cost: 4 },
-  DA_18_Sivir: { name: "Sivir", cost: 4 },
-  DA_18_Soraka: { name: "Soraka", cost: 4 },
-  DA_18_Zyra: { name: "Zyra", cost: 4 },
-
-  // 5-Cost
-  DA_18_Alune: { name: "Alune", cost: 5 },
-  DA_18_Ashe: { name: "Ashe", cost: 5 },
-  DA_Draven18: { name: "Draven", cost: 5 },
-  DA_18_ElderDragon: { name: "Elder Dragon", cost: 5 },
-  DA_Lux18_Base: { name: "Lux", cost: 5 },
-  DA_18_Lux_Inferno: { name: "Lux (Inferno)", cost: 5 },
-  DA_18_Maokai: { name: "Maokai", cost: 5 },
-  DA_18_Kennen: { name: "Kennen", cost: 5 },
-  DA_18_GnarSmall: { name: "GnarSmall", cost: 5 },
-  DA_Taric18: { name: "Taric", cost: 5 },
-  DA_18_Ivern: { name: "Ivern", cost: 5 },
+export const TFT_SET19_CHAMPIONS: Record<string, { name: string; cost: number; imageUrl: string }> = {
+  "DA_Elise19": { name: "Elise", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/elise.jpg" },
+  "DA_Gnar19": { name: "Gnar", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gnar.jpg" },
+  "DA_Katarina19": { name: "Katarina", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/katarina.jpg" },
+  "DA_Kayn19": { name: "Kayn", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kayn.jpg" },
+  "DA_Kennen19": { name: "Kennen", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kennen.jpg" },
+  "DA_Kobuko19": { name: "Kobuko", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kobuko.jpg" },
+  "DA_Lillia19": { name: "Lillia", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lillia.jpg" },
+  "DA_Neeko19": { name: "Neeko", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/neeko.jpg" },
+  "DA_Olaf19": { name: "Olaf", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/olaf.jpg" },
+  "DA_Sett19": { name: "Sett", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sett.jpg" },
+  "DA_Taric19": { name: "Taric", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/taric.jpg" },
+  "DA_Varus19": { name: "Varus", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/varus.jpg" },
+  "DA_Yunara19": { name: "Yunara", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yunara.jpg" },
+  "DA_Ziggs19": { name: "Ziggs", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ziggs.jpg" },
+  "DA_Zoe19": { name: "Zoe", cost: 1, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zoe.jpg" },
+  "DA_Annie19": { name: "Annie", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/annie.jpg" },
+  "DA_Ashe19": { name: "Ashe", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ashe.jpg" },
+  "DA_Camille19": { name: "Camille", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/camille.jpg" },
+  "DA_Ezreal19": { name: "Ezreal", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ezreal.jpg" },
+  "DA_Gragas19": { name: "Gragas", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gragas.jpg" },
+  "DA_Illaoi19": { name: "Illaoi", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/illaoi.jpg" },
+  "DA_Jax19": { name: "Jax", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jax.jpg" },
+  "DA_Karthus19": { name: "Karthus", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/karthus.jpg" },
+  "DA_Lucian19": { name: "Lucian", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lucian.jpg" },
+  "DA_Lulu19": { name: "Lulu", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lulu.jpg" },
+  "DA_Lux19": { name: "Lux", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lux.jpg" },
+  "DA_Nasus19": { name: "Nasus", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nasus.jpg" },
+  "DA_Qiyana19": { name: "Qiyana", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/qiyana.jpg" },
+  "DA_RenataGlasc19": { name: "Renata Glasc", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/renata-glasc.jpg" },
+  "DA_Renekton19": { name: "Renekton", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/renekton.jpg" },
+  "DA_Samira19": { name: "Samira", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/samira.jpg" },
+  "DA_Seraphine19_Indie": { name: "Seraphine", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/seraphine.jpg" },
+  "DA_Tristana19": { name: "Tristana", cost: 2, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/tristana.jpg" },
+  "DA_Amumu19": { name: "Amumu", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/amumu.jpg" },
+  "DA_Bard19": { name: "Bard", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/bard.jpg" },
+  "DA_Braum19": { name: "Braum", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/braum.jpg" },
+  "DA_Briar19": { name: "Briar", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/briar.jpg" },
+  "DA_Draven19": { name: "Draven", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/draven.jpg" },
+  "DA_Ekko19": { name: "Ekko", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ekko.jpg" },
+  "DA_Evelynn19": { name: "Evelynn", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/evelynn.jpg" },
+  "DA_Galio19": { name: "Galio", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg" },
+  "DA_KSante19": { name: "K'Sante", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ksante.jpg" },
+  "DA_Kaisa19": { name: "Kai'Sa", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kaisa.jpg" },
+  "DA_Malzahar19": { name: "Malzahar", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/malzahar.jpg" },
+  "DA_Senna19": { name: "Senna", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/senna.jpg" },
+  "DA_Swain19": { name: "Swain", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/swain.jpg" },
+  "DA_Syndra19": { name: "Syndra", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/syndra.jpg" },
+  "DA_Tibbers19": { name: "Tibbers", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/tibbers.jpg" },
+  "DA_Viego19": { name: "Viego", cost: 3, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/viego.jpg" },
+  "DA_19_Ahri": { name: "Ahri", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ahri.jpg" },
+  "DA_Alistar19": { name: "Alistar", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/alistar.jpg" },
+  "DA_Alune19": { name: "Alune", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/alune.jpg" },
+  "DA_Aurora19": { name: "Aurora", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/aurora.jpg" },
+  "DA_Garen19": { name: "Garen", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/garen.jpg" },
+  "DA_Graves19": { name: "Graves", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/graves.jpg" },
+  "DA_Jhin19": { name: "Jhin", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jhin.jpg" },
+  "DA_Jinx19": { name: "Jinx", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jinx.jpg" },
+  "DA_Kayle19": { name: "Kayle", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kayle.jpg" },
+  "DA_Leona19": { name: "Leona", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/leona.jpg" },
+  "DA_Locke19": { name: "Locke", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/locke.jpg" },
+  "DA_Mel19": { name: "Mel", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/mel.jpg" },
+  "DA_Shyvana19": { name: "Shyvana", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/shyvana.jpg" },
+  "DA_Thresh19": { name: "Thresh", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/thresh.jpg" },
+  "DA_Vayne19": { name: "Vayne", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vayne.jpg" },
+  "DA_Wukong19": { name: "Wukong", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/wukong.jpg" },
+  "DA_Xayah19": { name: "Xayah", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/xayah.jpg" },
+  "DA_Yasuo19": { name: "Yasuo", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yasuo.jpg" },
+  "DA_Yone19": { name: "Yone", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yone.jpg" },
+  "DA_Yorick19": { name: "Yorick", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yorick.jpg" },
+  "DA_Yuumi19": { name: "Yuumi", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yuumi.jpg" },
+  "DA_Zac19": { name: "Zac", cost: 4, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zac.jpg" },
+  "DA_AkaliKDA19": { name: "Akali", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-kda.jpg" },
+  "DA_Akali_TrueDamage19": { name: "Akali", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-true-damage.jpg" },
+  "DA_Aphelios19": { name: "Aphelios", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/aphelios.jpg" },
+  "DA_DrMundo19": { name: "Dr. Mundo", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/dr-mundo.jpg" },
+  "DA_Gwen19": { name: "Gwen", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gwen.jpg" },
+  "DA_Janna19": { name: "Janna", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/janna.jpg" },
+  "DA_LeeSin19": { name: "Lee Sin", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lee-sin.jpg" },
+  "DA_MissFortune19": { name: "Miss Fortune", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/miss-fortune.jpg" },
+  "DA_Mordekaiser19": { name: "Mordekaiser", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/mordekaiser.jpg" },
+  "DA_Nidalee19": { name: "Nidalee", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nidalee.jpg" },
+  "DA_Nunu19": { name: "Nunu & Willump", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nunu-willump.jpg" },
+  "DA_Pyke19": { name: "Pyke", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/pyke.jpg" },
+  "DA_Rell19": { name: "Rell", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/rell.jpg" },
+  "DA_Taliyah19": { name: "Taliyah", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/taliyah.jpg" },
+  "DA_Teemo19": { name: "Teemo", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/teemo.jpg" },
+  "DA_TwistedFate19": { name: "Twisted Fate", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/twisted-fate.jpg" },
+  "DA_Vi19": { name: "Vi", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vi.jpg" },
+  "DA_Vladimir19": { name: "Vladimir", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vladimir.jpg" },
+  "DA_Zeri19": { name: "Zeri", cost: 5, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zeri.jpg" },
+  "DA_BaronNashor19": { name: "Baron Nashor", cost: 7, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/baron-nashor.jpg" },
+  "DA_Rakan19": { name: "Rakan", cost: 7, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/rakan.jpg" },
+  "DA_Smeech19": { name: "Smeech", cost: 7, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/smeech.jpg" },
+  "DA_Sona19": { name: "Sona", cost: 7, imageUrl: "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sona.jpg" },
 };
 
 function generateStandardLevelingGuide(playStyle: string): any[] {
@@ -1341,7 +1358,7 @@ async function fetchOpggTftWebDecks(): Promise<any[] | null> {
     if (!res.ok) return null;
     const html = await res.text();
 
-    const chunkRegex = /self\.__next_f\.push\(\[1,"(.*?[^\\])"\]\)/gs;
+    const chunkRegex = /self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/g;
     let fullStream = "";
     for (const m of html.matchAll(chunkRegex)) {
       try {
@@ -1406,15 +1423,21 @@ async function fetchOpggTftWebDecks(): Promise<any[] | null> {
       return cur;
     }
 
-    // 1) Try OP.GG TFT v4 stream payload (data.source === "v4" && Array.isArray(data.comps))
+    // 1) Try OP.GG TFT v4 stream payload (normalized payload.tables + payload.value.comps, or inline v4.comps)
     for (const [id, raw] of chunkMap.entries()) {
       if (!raw.includes('"source":"v4"')) continue;
       const parsed = getChunk(id);
       if (!parsed) continue;
 
+      let tablesPayload: any = null;
       let v4Data: any = null;
       function findV4Data(node: any) {
         if (v4Data || !node || typeof node !== "object") return;
+        if (node.tables && node.value?.source === "v4" && Array.isArray(node.value?.comps)) {
+          tablesPayload = node.tables;
+          v4Data = node.value;
+          return;
+        }
         if (node.source === "v4" && Array.isArray(node.comps)) {
           v4Data = node;
           return;
@@ -1428,12 +1451,46 @@ async function fetchOpggTftWebDecks(): Promise<any[] | null> {
       findV4Data(parsed);
 
       if (v4Data && v4Data.comps.length > 0) {
+        const tableChamps: any[] = Array.isArray(tablesPayload?.champions) ? tablesPayload.champions : [];
+        const tableTraits: any[] = Array.isArray(tablesPayload?.traits) ? tablesPayload.traits : [];
+        const tableItems: any[] = Array.isArray(tablesPayload?.items) ? tablesPayload.items : [];
+
         const resolvedComps = v4Data.comps.map((comp: any) => ({
           ...comp,
-          units: (comp.units || []).map((u: any) => ({
-            ...u,
-            items: (u.items || []).map((it: any) => resolveReactRef(it)).filter(Boolean),
-          })),
+          units: (comp.units || []).map((u: any) => {
+            const champObj = typeof u.champion === "number" ? tableChamps[u.champion] : null;
+            const resolvedTraits = Array.isArray(champObj?.traits)
+              ? champObj.traits
+                  .map((tr: any) => {
+                    const trObj = typeof tr?.trait === "number" ? tableTraits[tr.trait] : null;
+                    return trObj?.name || "";
+                  })
+                  .filter(Boolean)
+              : [];
+            return {
+              ...u,
+              key: u.key || champObj?.key || "",
+              name: u.name || champObj?.name || "",
+              cost: u.cost ?? champObj?.cost,
+              imageUrl: u.imageUrl || champObj?.imageUrl || "",
+              champTraits: resolvedTraits,
+              items: (u.items || [])
+                .map((it: any) => {
+                  if (typeof it === "number") return tableItems[it] || null;
+                  return resolveReactRef(it);
+                })
+                .filter(Boolean),
+            };
+          }),
+          traits: (comp.traits || []).map((t: any) => {
+            const traitObj = typeof t.trait === "number" ? tableTraits[t.trait] : null;
+            return {
+              ...t,
+              key: t.key || traitObj?.key || "",
+              name: t.name || traitObj?.name || "",
+              imageUrl: t.imageUrl || traitObj?.imageUrl || "",
+            };
+          }),
         }));
         console.log(`[crawler] Extracted ${resolvedComps.length} TFT v4 meta decks directly from OP.GG web stream.`);
         return resolvedComps;
@@ -1540,12 +1597,13 @@ export async function crawlTftMeta(options: { dataDir: string }) {
     }
 
     const units = (d.units || []).map((u: any) => {
-      const fallback = TFT_SET18_CHAMPIONS[u.key] || {
+      const fallback = TFT_SET19_CHAMPIONS[u.key] || {
         name:
           u.name ||
           u.meta?.name ||
-          (u.key || "").replace(/^DA_18_|^DA_|_AD$|_AP$|18$/g, "").replace(/([a-z])([A-Z])/g, "$1 $2"),
+          (u.key || "").replace(/^DA_19_|^DA_18_|^DA_|_AD$|_AP$|19$|18$/g, "").replace(/([a-z])([A-Z])/g, "$1 $2"),
         cost: u.cost || u.meta?.cost || 3,
+        imageUrl: "",
       };
       const mappedItems = (u.items || [])
         .map((it: any) => {
@@ -1554,14 +1612,14 @@ export async function crawlTftMeta(options: { dataDir: string }) {
             return {
               id: key,
               name: it.name || key.replace(/^DA_/, "").replace(/([a-z])([A-Z])/g, "$1 $2"),
-              image_url: it.imageUrl || it.image_url || `https://c-tft-api.op.gg/img/set/18/tft-item/${key}.png`,
+              image_url: it.imageUrl || it.image_url || `https://c-tft-api.op.gg/img/set/19/tft-item/${key}.png`,
             };
           }
           if (typeof it === "string" && !it.startsWith("$")) {
             return {
               id: it,
               name: it.replace(/^DA_/, "").replace(/([a-z])([A-Z])/g, "$1 $2"),
-              image_url: `https://c-tft-api.op.gg/img/set/18/tft-item/${it}.png`,
+              image_url: `https://c-tft-api.op.gg/img/set/19/tft-item/${it}.png`,
             };
           }
           return null;
@@ -1590,10 +1648,12 @@ export async function crawlTftMeta(options: { dataDir: string }) {
             (mappedItems.length > 0 && u.role !== "tank")
         ),
         _roleHint: u.role || null,
+        _champTraits: Array.isArray(u.champTraits) ? u.champTraits : [],
         image_url:
           u.imageUrl ||
           u.meta?.imageUrl ||
-          `https://assets.tftacademy.com/champions/champion_icons/${u.key}.webp`,
+          fallback.imageUrl ||
+          `https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/${(u.name || fallback.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`,
       };
     });
 
@@ -1616,9 +1676,13 @@ export async function crawlTftMeta(options: { dataDir: string }) {
     units.forEach((u: any, uIdx: number) => {
       if (!u.cell) {
         const hasTankItem = u.items.some((it: any) => isTftTankItemKey(it.id || it.name));
+        const hasTankTrait = (u._champTraits || []).some((t: string) =>
+          ["bodyguard", "frontman", "juggernaut"].includes(t.toLowerCase())
+        );
         const isTank =
           u._roleHint === "tank" ||
           hasTankItem ||
+          hasTankTrait ||
           (!u.is_carry && u.items.length === 0 && uIdx % 2 === 0);
         const rows = isTank ? [4, 3, 2, 1] : [1, 2, 3, 4];
         const cols = isTank ? frontCols : backCols;
@@ -1637,6 +1701,7 @@ export async function crawlTftMeta(options: { dataDir: string }) {
         }
       }
       delete u._roleHint;
+      delete u._champTraits;
     });
 
     const traits = (d.traits || [])
@@ -1645,7 +1710,7 @@ export async function crawlTftMeta(options: { dataDir: string }) {
         let tName =
           t.name ||
           t.meta?.name ||
-          (t.key || "").replace(/^DA_18_|^DA_|18$|UniqueTrait$/g, "").replace(/([a-z])([A-Z])/g, "$1 $2");
+          (t.key || "").replace(/^DA_19_|^DA_18_|^DA_|19$|18$|UniqueTrait$/g, "").replace(/([a-z])([A-Z])/g, "$1 $2");
         let tierStr = "bronze";
         if (t.style === 3) tierStr = "silver";
         else if (t.style === 4) tierStr = "gold";
@@ -1654,7 +1719,7 @@ export async function crawlTftMeta(options: { dataDir: string }) {
           name: tName,
           count: t.count ?? t.numUnits ?? 1,
           tier: tierStr,
-          icon_url: t.imageUrl || t.meta?.imageUrl || `https://assets.tftacademy.com/traits/${t.key}.svg`,
+          icon_url: t.imageUrl || t.meta?.imageUrl || `https://c-tft-api.op.gg/img/set/19/tft-trait/${tName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.svg`,
         };
       });
 

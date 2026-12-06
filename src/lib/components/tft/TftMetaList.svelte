@@ -149,7 +149,7 @@
   });
 
   function getUnitCost(unit: TftUnit): number {
-    return getTftChampionCost(unit.name, unit.cost);
+    return getTftChampionCost(unit.id || unit.name, unit.cost);
   }
 
   function evaluateUnitRole(unit: TftUnit): { offensive: number; defensive: number; isTank: boolean } {
@@ -371,6 +371,7 @@
   }
 
   function getCostBorderColor(cost: number): string {
+    if (cost >= 5) return "border-[#fbbf24]";
     switch (cost) {
       case 1:
         return "border-[#94a3b8]";
@@ -380,14 +381,13 @@
         return "border-[#3b82f6]";
       case 4:
         return "border-[#c084fc]";
-      case 5:
-        return "border-[#fbbf24]";
       default:
         return "border-[#94a3b8]";
     }
   }
 
   function getCostBadgeColor(cost: number): string {
+    if (cost >= 5) return "text-[#fbbf24]";
     switch (cost) {
       case 1:
         return "text-[#94a3b8]";
@@ -397,8 +397,6 @@
         return "text-[#3b82f6]";
       case 4:
         return "text-[#c084fc]";
-      case 5:
-        return "text-[#fbbf24]";
       default:
         return "text-[#94a3b8]";
     }
@@ -611,9 +609,9 @@
         <div
           class="flex flex-col md:flex-row items-stretch gap-3.5 relative hover:z-[60] focus-within:z-[60]"
         >
-          <!-- Left Tier Badge Block (S, A, B, C) with md:self-start md:sticky md:top-4 -->
+          <!-- Left Tier Badge Block (S, A, B, C) anchored at the top of its section -->
           <div
-            class="relative flex md:w-28 shrink-0 md:self-start flex-row md:flex-col items-center justify-center rounded-2xl {group.config.gradient} {group.config.shadow} p-4 shadow-lg overflow-hidden md:sticky md:top-4"
+            class="relative flex md:w-28 shrink-0 md:self-start flex-row md:flex-col items-center justify-center rounded-2xl {group.config.gradient} {group.config.shadow} p-4 shadow-lg overflow-hidden"
           >
             <div class="text-3xl md:text-4xl font-black tracking-tight text-white drop-shadow-md">
               {group.config.label}

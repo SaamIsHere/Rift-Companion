@@ -23,17 +23,16 @@
   let activeIndex = -1;
 
   const CHAMP_ALIASES: Record<string, string[]> = {
-    ashe: ["asia", "ash", "ashen", "asche"],
-    azir: ["asia", "asir", "azi", "azur"],
-    "kog'maw": ["kog", "maw", "kogmaw"],
-    "kha'zix": ["kha", "zix", "khazix"],
-    "rek'sai": ["rek", "sai", "reksai"],
-    "master yi": ["yi", "masteryi"],
-    leblanc: ["lb", "le blanc"],
-    elderdragon: ["elder", "dragon", "elder dragon"],
-    "elder dragon": ["elder", "dragon", "elderdragon"],
-    brambleback: ["bramble", "redbuff", "red buff"],
-    scuttlecrab: ["scuttle", "crab"],
+    "twisted fate": ["tf", "twisted", "fate"],
+    "dr. mundo": ["mundo", "dr mundo", "drmundo"],
+    "nunu & willump": ["nunu", "willump"],
+    "baron nashor": ["baron", "nashor"],
+    "miss fortune": ["mf", "miss", "fortune"],
+    "k'sante": ["ksante"],
+    "kai'sa": ["kaisa"],
+    "renata glasc": ["renata", "glasc"],
+    akali: ["kda akali", "true damage akali"],
+    "lee sin": ["lee", "leesin"],
   };
 
   const ITEM_ALIASES: Record<string, string[]> = {
@@ -118,11 +117,13 @@
   // Items catalog extracted from tftItems
   $: itemsCatalog = $tftItems.map((item) => {
     let cat = "Item";
-    if (item.name.toLowerCase().includes("radiant") || item.id.toLowerCase().includes("radiant")) {
+    const nameLow = item.name.toLowerCase();
+    const idLow = item.id.toLowerCase();
+    if (nameLow.includes("radiant") || idLow.includes("radiant") || nameLow.includes("prismatic")) {
       cat = "Radiant";
-    } else if (item.id.toLowerCase().includes("artifact") || item.name.toLowerCase().includes("artifact")) {
+    } else if (idLow.includes("artifact") || nameLow.includes("artifact")) {
       cat = "Artifact";
-    } else if (item.name.toLowerCase().includes("emblem") || item.is_spatula) {
+    } else if (nameLow.includes("emblem") || item.is_spatula) {
       cat = "Emblem";
     } else if (item.is_component) {
       cat = "Component";

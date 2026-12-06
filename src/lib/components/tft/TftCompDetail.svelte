@@ -161,7 +161,7 @@
           <!-- Unit Avatar / Cost -->
           <div class="relative h-12 w-12 shrink-0 rounded-lg border-2 border-purple-400/60 bg-void-900 overflow-hidden shadow">
             <img
-              src={getTftChampionIcon(unit.id || unit.name)}
+              src={unit.image_url || getTftChampionIcon(unit.id || unit.name)}
               alt={unit.name}
               class="h-full w-full object-cover object-top"
               on:error={(e) => {

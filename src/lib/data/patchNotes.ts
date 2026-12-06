@@ -246,6 +246,20 @@ export const LATEST_PATCH_DATA: PatchNotesData = {
 
     // Rift Companion Updates
     {
+      id: "app-update-033",
+      type: "app",
+      category: "app",
+      title: "Rift Companion v0.3.3 - TFT Set 19 Overhaul, Item Workbench & Ban History Swap Fix",
+      summary: "Complete update for TFT Set 19 (Patch 19.1b) with all new champions, traits, items, emblems, and 345 augments, a redesigned two-column Item Workbench with consistent Silver/Gold/Prismatic tier styling, anchored Meta Comps tier cards, pick-order-swap-proof ban history tracking, and a compact top-bar update download icon.",
+      details: [
+        "TFT Set 19 Support & Assets: Updated the OP.GG TFT crawler for Set 19's normalized tables schema, refreshed all 94 champion tiles (incl. 7-cost & dual Akali variants), 50 trait icons, 139 items, 22 new emblems, Emblem Guide optimizer, and 345 Set 19 augments.",
+        "Redesigned Item Workbench & Consistent Colors: Rebuilt Item Builder into a clear two-column Workbench (Add Components & Live Bench on the left; Built Items & Craftable Now on the right) with icon-only catalog recipes, unified 'Uncraftable' labels, removed card corner badges, and consistent Silver (Base), Gold (Artifact), and Prismatic (Radiant) styling across Items and Augments.",
+        "TFT Meta Comps Tier Alignment: Removed sticky scrolling on S/A/B/C/D Tier badges so they stay anchored at the top of each section when a comp is expanded.",
+        "Pick-Order-Swap Ban History Fix: Added SessionBanTracker in the LCU handler so swapping pick order in Champ Select never re-attributes a teammate's completed ban to your recent ban suggestions.",
+        "Top Bar Download Button: Replaced the pulsing green update pill in the top-right bar with a clean, compact Download icon button.",
+      ],
+    },
+    {
       id: "app-update-032",
       type: "app",
       category: "app",

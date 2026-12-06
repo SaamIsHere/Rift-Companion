@@ -889,5 +889,77 @@ fn run_internal_tests() {
         println!("✓ Test 8 Passed: Live in-game role positions accurately read from live client data & override draft collisions");
     }
 
-    println!("\nALL 8 INTERNAL TESTS PASSED SUCCESSFULLY!");
+    // Test 9: Pick-order swaps must never attribute a teammate's completed ban to the local player
+    {
+        use rift_companion_lib::lcu::SessionBanTracker;
+
+        let build_session = |local_cell: i64, ally_kat_done: bool, my_ban_champ: i64, my_ban_done: bool, reveal_done: bool| {
+            ChampSelectSession {
+                local_player_cell_id: local_cell,
+                my_team: vec![
+                    PlayerSlot { cell_id: 0, ..Default::default() },
+                    PlayerSlot { cell_id: 1, ..Default::default() },
+                    PlayerSlot { cell_id: 3, ..Default::default() },
+                ],
+                actions: vec![
+                    vec![
+                        Action {
+                            id: 1,
+                            actor_cell_id: 1,
+                            champion_id: if ally_kat_done { 55 } else { 0 },
+                            completed: ally_kat_done,
+                            is_in_progress: !ally_kat_done,
+                            action_type: "ban".to_string(),
+                        },
+                        Action {
+                            id: 3,
+                            actor_cell_id: 3,
+                            champion_id: my_ban_champ,
+                            completed: my_ban_done,
+                            is_in_progress: !my_ban_done,
+                            action_type: "ban".to_string(),
+                        },
+                    ],
+                    vec![Action {
+                        id: 100,
+                        actor_cell_id: -1,
+                        champion_id: 0,
+                        completed: reveal_done,
+                        is_in_progress: false,
+                        action_type: "ten_bans_reveal".to_string(),
+                    }],
+                ],
+                ..Default::default()
+            }
+        };
+
+        // 9a: Local bans Thresh (412) in cell 3, then accepts pick-order swap onto cell 1 (who banned Katarina 55)
+        let mut tracker = SessionBanTracker::default();
+        assert_eq!(tracker.observe_session(&build_session(3, false, 0, false, false)), None);
+        assert_eq!(tracker.observe_session(&build_session(3, true, 0, false, false)), None);
+        assert_eq!(tracker.observe_session(&build_session(3, true, 412, true, false)), Some(412));
+        assert_eq!(tracker.observe_session(&build_session(1, true, 412, true, true)), None);
+
+        // 9b: Local skips ban ("None" -> championId 0, completed true), then swaps onto cell 1 (55)
+        let mut none_tracker = SessionBanTracker::default();
+        assert_eq!(none_tracker.observe_session(&build_session(3, true, 0, true, false)), None);
+        assert_eq!(none_tracker.observe_session(&build_session(1, true, 0, true, true)), None);
+
+        // 9c: Swapping onto cell 1 before local completes any ban still ignores cell 1's foreign completed ban
+        let mut early_swap_tracker = SessionBanTracker::default();
+        assert_eq!(early_swap_tracker.observe_session(&build_session(3, true, 0, false, false)), None);
+        assert_eq!(early_swap_tracker.observe_session(&build_session(1, true, 0, false, false)), None);
+
+        // 9d: Mid-draft attach after all bans & reveal finished avoids attributing swapped slot's ban
+        let mut mid_attach_tracker = SessionBanTracker::default();
+        assert_eq!(mid_attach_tracker.observe_session(&build_session(1, true, 412, true, true)), None);
+
+        // 9e: Reset starts a fresh session and records next game's ban cleanly
+        tracker.reset();
+        assert_eq!(tracker.observe_session(&build_session(3, false, 412, true, false)), Some(412));
+
+        println!("✓ Test 9 Passed: SessionBanTracker prevents pick-order swaps from recording teammates' bans");
+    }
+
+    println!("\nALL 9 INTERNAL TESTS PASSED SUCCESSFULLY!");
 }

@@ -89,19 +89,17 @@ jobs:
             ## Rift Companion Release ${{ steps.get_version.outputs.tag }}
 
             ### Highlights
-            * **Item & Summoner Spell Game Counts + 4th/5th/6th Item Pick Rates Fixed:**
-              * Updated OP.GG build parsing for lowercase `"games"` labels, restoring absolute game counts for Summoner Spells, Starter Items, Boots, Core Items, Skill Order, and 4th/5th/6th item slots.
-              * Restored 4th, 5th, and 6th item pick rates from game counts and fixed sub-1% pick-rate scaling in the In-Game Dashboard.
-            * **Accurate Personal Ban History & Suggestions:**
-              * Fixed LCU champ-select sub-events resetting the ban-recording guard mid-draft and prevented missing `localPlayerCellId` values from defaulting to cell `0`.
-              * Scoped recorded ban history per Riot account (`puuid`) so each account maintains its own accurate ban suggestions.
-            * **Full TFT Set 18 Meta Comps Restoration:**
-              * Updated the TFT crawler to OP.GG's new `v4` schema, restoring all 46+ meta compositions across S, A, B, C, and D tiers with live UI sync on server refresh.
-            * **TFT Wallpaper & Hover Popover Clipping Fix:**
-              * Fixed the TFT tab displaying a black background when switching from the Home landing page when custom wallpapers are enabled.
-              * Portaled the TFT comp hover popover with dynamic viewport-aware positioning so it never clips underneath the TFT sub-tab bar or top navigation bar.
-            * **Reliable LCU Re-Detection Across League Restarts:**
-              * Added a 3-second process/lockfile liveness check, HTTP/WebSocket timeouts, and profile re-confirmation so closing and relaunching League of Legends while Rift Companion stays open is always detected.
+            * **Full TFT Set 19 (Patch 19.1b) Support & Assets:**
+              * Updated the OP.GG TFT crawler for Set 19's normalized `payload.tables` schema and added automatic stale Set 18 local cache replacement.
+              * Updated all TFT assets to Set 19: 94 champion tiles (including 7-cost units and both K/DA & True Damage Akali variants), 50 trait icons, 139 items with Set 19 stats/descriptions, 22 new emblems, updated Emblem Guide optimizer, and 345 Set 19 augments.
+            * **TFT Item Workbench, Consistent Tier Colors & Meta Comps Polish:**
+              * Redesigned the Item Builder into a clear two-column **Item Workbench & Simulator** (`Add Components` + live `Free on Bench` slots on the left; `Built Items` + `Craftable Now` grid on the right) with clean icon-only catalog recipes and unified `Uncraftable` labels.
+              * Aligned colors across the Item Builder and Augments tabs (**Base/Standard Items** = Silver, **Artifact Items** = Gold, **Radiant Items** = Prismatic) and removed the top-right type badge pills/icons inside item catalog cards.
+              * Anchored Meta Comps Tier badge cards (`S`, `A`, `B`, `C`, `D`) at the top of each section so they stay fixed in place when scrolling an expanded composition.
+            * **Accurate Personal Ban History Across Pick-Order Swaps:**
+              * Added `SessionBanTracker` to ensure Champ Select pick-order swaps (which reassign `localPlayerCellId` while keeping completed ban `actorCellId`s unchanged) can no longer record a teammate's ban into your personal ban suggestions.
+            * **Top Navigation Bar Update Button Polish:**
+              * Replaced the pulsing green update badge in the top-right navigation bar with a clean, compact Download icon button.
 
             ### Download & Installation
             * **Windows Installer:** Download `Rift-Companion_${{ steps.get_version.outputs.version }}_x64-setup.exe` below and double-click to install.

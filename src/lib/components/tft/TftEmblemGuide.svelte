@@ -7,7 +7,7 @@
     clearSelectedEmblems,
   } from "../../stores/tft";
   import {
-    SET18_EMBLEMS,
+    SET19_EMBLEMS,
     EMBLEM_CATEGORY_ICONS,
     optimizeCompsForEmblems,
     getEmblemById,
@@ -41,7 +41,7 @@
       Boolean(entry.emblem)
     );
 
-  $: filteredEmblems = SET18_EMBLEMS.filter((e) => {
+  $: filteredEmblems = SET19_EMBLEMS.filter((e) => {
     if (selectedCategory !== "all" && e.category !== selectedCategory) return false;
     if (!emblemSearchQuery.trim()) return true;
     const q = emblemSearchQuery.toLowerCase().trim();
@@ -71,6 +71,7 @@
   }
 
   function getCostBorderColor(cost: number): string {
+    if (cost >= 5) return "border-[#fbbf24]";
     switch (cost) {
       case 1:
         return "border-[#94a3b8]";
@@ -80,8 +81,6 @@
         return "border-[#3b82f6]";
       case 4:
         return "border-[#c084fc]";
-      case 5:
-        return "border-[#fbbf24]";
       default:
         return "border-[#94a3b8]";
     }
@@ -163,7 +162,7 @@
           type="button"
           on:click={() => (selectedCategory = "all")}
           class="flex h-7 items-center justify-center rounded-md px-3 text-xs font-bold transition {selectedCategory === 'all' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-white hover:bg-purple-950/30'}"
-          title="All Emblems ({SET18_EMBLEMS.length})"
+          title="All Emblems ({SET19_EMBLEMS.length})"
         >
           All
         </button>
@@ -277,7 +276,7 @@
       <!-- Quick Select Chips -->
       <div class="flex flex-wrap items-center justify-center gap-2">
         <span class="text-xs font-semibold text-slate-400 mr-1">Quick Select:</span>
-        {#each ["inferno_emblem", "juggernaut_emblem", "hunter_emblem", "lunar_emblem", "elderwood_emblem"] as quickId}
+        {#each ["pentakill_emblem", "k_da_emblem", "heartsteel_emblem", "arcanist_emblem", "juggernaut_emblem"] as quickId}
           {@const emb = getEmblemById(quickId)}
           {#if emb}
             <button

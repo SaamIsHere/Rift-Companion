@@ -1,677 +1,946 @@
 {
-  "Gromp": {
-    "name": "Gromp",
-    "cost": 2,
-    "traits": [
-      "Riftbeast",
-      "Adaptor"
-    ],
-    "apiName": "DA_Gromp18_AP"
-  },
-  "Murkwolf": {
-    "name": "Murkwolf",
-    "cost": 2,
-    "traits": [
-      "Riftbeast",
-      "Ravager"
-    ],
-    "apiName": "DA_Murkwolf18"
-  },
-  "Pebbles": {
-    "name": "Pebbles",
-    "cost": 1,
-    "traits": [
-      "Riftbeast",
-      "Invoker"
-    ],
-    "apiName": "DA_18_Sentry"
-  },
-  "Cinderling": {
-    "name": "Cinderling",
-    "cost": 1,
-    "traits": [
-      "Riftbeast",
-      "Hunter"
-    ],
-    "apiName": "DA_Cinderling18"
-  },
-  "Scuttlecrab": {
-    "name": "Scuttlecrab",
-    "cost": 2,
-    "traits": [
-      "Riftbeast",
-      "Juggernaut"
-    ],
-    "apiName": "DA_Scuttlecrab18"
-  },
-  "Krug": {
-    "name": "Krug",
-    "cost": 3,
-    "traits": [
-      "Riftbeast",
-      "Brawler"
-    ],
-    "apiName": "DA_Krug18"
-  },
-  "Sentinel": {
-    "name": "Sentinel",
-    "cost": 4,
-    "traits": [
-      "Riftbeast",
-      "Vanguard",
-      "Invoker"
-    ],
-    "apiName": "DA_Sentinel18"
-  },
-  "Brambleback": {
-    "name": "Brambleback",
-    "cost": 4,
-    "traits": [
-      "Riftbeast",
-      "Ravager"
-    ],
-    "apiName": "DA_Brambleback18"
-  },
-  "Xayah": {
-    "name": "Xayah",
-    "cost": 1,
-    "traits": [
-      "Elderwood",
-      "Fae",
-      "Rapidfire"
-    ],
-    "apiName": "DA_18_Xayah"
-  },
-  "Ornn": {
-    "name": "Ornn",
-    "cost": 1,
-    "traits": [
-      "Elderwood",
-      "Defender"
-    ],
-    "apiName": "DA_18_Ornn"
-  },
-  "Nidalee": {
-    "name": "Nidalee",
-    "cost": 4,
-    "traits": [
-      "Primal",
-      "Adaptor"
-    ],
-    "apiName": "DA_Nidalee18_AP"
-  },
-  "Hecarim": {
-    "name": "Hecarim",
-    "cost": 3,
-    "traits": [
-      "Elderwood",
-      "Vanguard"
-    ],
-    "apiName": "DA_18_Hecarim"
-  },
-  "Ezreal": {
-    "name": "Ezreal",
-    "cost": 4,
-    "traits": [
-      "Elderwood",
-      "Executioner"
-    ],
-    "apiName": "DA_18_Ezreal"
-  },
-  "Azir": {
-    "name": "Azir",
-    "cost": 3,
-    "traits": [
-      "Blackthorn",
-      "Executioner",
-      "Summoner"
-    ],
-    "apiName": "DA_18_Azir"
-  },
-  "Rek'Sai": {
-    "name": "Rek'Sai",
-    "cost": 1,
-    "traits": [
-      "Blackthorn",
-      "Brawler"
-    ],
-    "apiName": "DA_18_RekSai"
-  },
-  "Veigar": {
-    "name": "Veigar",
-    "cost": 1,
-    "traits": [
-      "Blackthorn",
-      "Sprykin",
-      "Spellweaver"
-    ],
-    "apiName": "DA_18_Veigar"
-  },
-  "Maokai": {
-    "name": "Maokai",
-    "cost": 5,
-    "traits": [
-      "Old Growth",
-      "Juggernaut"
-    ],
-    "apiName": "DA_18_Maokai"
-  },
-  "Malphite": {
-    "name": "Malphite",
-    "cost": 4,
-    "traits": [
-      "Blackthorn",
-      "Monolith"
-    ],
-    "apiName": "DA_18_Malphite"
-  },
-  "Yorick": {
-    "name": "Yorick",
-    "cost": 1,
-    "traits": [
-      "Blossom",
-      "Juggernaut",
-      "Summoner"
-    ],
-    "apiName": "DA_18_Yorick"
-  },
-  "Yunara": {
-    "name": "Yunara",
-    "cost": 2,
-    "traits": [
-      "Blossom",
-      "Executioner"
-    ],
-    "apiName": "DA_18_Yunara"
-  },
-  "Sett": {
-    "name": "Sett",
-    "cost": 4,
-    "traits": [
-      "Blossom",
-      "Brawler"
-    ],
-    "apiName": "DA_18_Sett"
-  },
   "Ahri": {
     "name": "Ahri",
     "cost": 4,
     "traits": [
-      "Blossom",
-      "Spellweaver"
+      "K/DA",
+      "Choreographer"
     ],
-    "apiName": "DA_18_Ahri"
+    "apiName": "DA_19_Ahri",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ahri.jpg"
+  },
+  "Akali (K/DA)": {
+    "name": "Akali (K/DA)",
+    "cost": 5,
+    "traits": [
+      "K/DA"
+    ],
+    "apiName": "DA_AkaliKDA19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-kda.jpg"
+  },
+  "Akali (True Damage)": {
+    "name": "Akali (True Damage)",
+    "cost": 5,
+    "traits": [
+      "True Damage",
+      "Freestyle"
+    ],
+    "apiName": "DA_Akali_TrueDamage19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/akali-true-damage.jpg"
+  },
+  "Alistar": {
+    "name": "Alistar",
+    "cost": 4,
+    "traits": [
+      "Country"
+    ],
+    "apiName": "DA_Alistar19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/alistar.jpg"
+  },
+  "Alune": {
+    "name": "Alune",
+    "cost": 4,
+    "traits": [
+      "Heartsteel",
+      "Manager",
+      "Prodigy"
+    ],
+    "apiName": "DA_Alune19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/alune.jpg"
+  },
+  "Amumu": {
+    "name": "Amumu",
+    "cost": 3,
+    "traits": [
+      "Emo"
+    ],
+    "apiName": "DA_Amumu19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/amumu.jpg"
+  },
+  "Annie": {
+    "name": "Annie",
+    "cost": 2,
+    "traits": [
+      "Ionic Spark",
+      "Arcanist",
+      "Juggernaut"
+    ],
+    "apiName": "DA_Annie19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/annie.jpg"
+  },
+  "Aphelios": {
+    "name": "Aphelios",
+    "cost": 5,
+    "traits": [
+      "Heartsteel"
+    ],
+    "apiName": "DA_Aphelios19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/aphelios.jpg"
   },
   "Ashe": {
     "name": "Ashe",
+    "cost": 2,
+    "traits": [
+      "Beach Pop",
+      "Swiftstriker"
+    ],
+    "apiName": "DA_Ashe19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ashe.jpg"
+  },
+  "Aurora": {
+    "name": "Aurora",
+    "cost": 4,
+    "traits": [
+      "Ionic Spark",
+      "Renegade"
+    ],
+    "apiName": "DA_Aurora19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/aurora.jpg"
+  },
+  "Bard": {
+    "name": "Bard",
+    "cost": 3,
+    "traits": [
+      "Jazz",
+      "Swiftstriker"
+    ],
+    "apiName": "DA_Bard19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/bard.jpg"
+  },
+  "Baron Nashor": {
+    "name": "Baron Nashor",
+    "cost": 7,
+    "traits": [
+      "One Monster Band"
+    ],
+    "apiName": "DA_BaronNashor19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/baron-nashor.jpg"
+  },
+  "Braum": {
+    "name": "Braum",
+    "cost": 3,
+    "traits": [
+      "Illbeats",
+      "Juggernaut"
+    ],
+    "apiName": "DA_Braum19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/braum.jpg"
+  },
+  "Briar": {
+    "name": "Briar",
+    "cost": 3,
+    "traits": [
+      "Ionic Spark",
+      "Slayer"
+    ],
+    "apiName": "DA_Briar19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/briar.jpg"
+  },
+  "Camille": {
+    "name": "Camille",
+    "cost": 2,
+    "traits": [
+      "Rock",
+      "Slayer"
+    ],
+    "apiName": "DA_Camille19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/camille.jpg"
+  },
+  "Dr. Mundo": {
+    "name": "Dr. Mundo",
     "cost": 5,
     "traits": [
-      "Blossom",
-      "Hunter"
+      "Record Mogul",
+      "Manager"
     ],
-    "apiName": "DA_18_Ashe"
+    "apiName": "DA_DrMundo19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/dr-mundo.jpg"
+  },
+  "Draven": {
+    "name": "Draven",
+    "cost": 3,
+    "traits": [
+      "Illbeats",
+      "Trickshot"
+    ],
+    "apiName": "DA_Draven19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/draven.jpg"
+  },
+  "Ekko": {
+    "name": "Ekko",
+    "cost": 3,
+    "traits": [
+      "True Damage",
+      "Juggernaut",
+      "Prodigy"
+    ],
+    "apiName": "DA_Ekko19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ekko.jpg"
   },
   "Elise": {
     "name": "Elise",
-    "cost": 2,
-    "traits": [
-      "Coven",
-      "Vanguard"
-    ],
-    "apiName": "DA_18_Elise"
-  },
-  "Caitlyn": {
-    "name": "Caitlyn",
-    "cost": 2,
-    "traits": [
-      "Coven",
-      "Hunter"
-    ],
-    "apiName": "DA_18_Caitlyn"
-  },
-  "Cassiopeia": {
-    "name": "Cassiopeia",
-    "cost": 3,
-    "traits": [
-      "Coven",
-      "Spellweaver"
-    ],
-    "apiName": "DA_18_Cassiopeia"
-  },
-  "Morgana": {
-    "name": "Morgana",
-    "cost": 4,
-    "traits": [
-      "Coven",
-      "Invoker"
-    ],
-    "apiName": "DA_18_Morgana"
-  },
-  "Rakan": {
-    "name": "Rakan",
     "cost": 1,
     "traits": [
-      "Fae",
-      "Juggernaut",
-      "Vanguard"
+      "Ionic Spark",
+      "Frontman"
     ],
-    "apiName": "DA_18_Rakan"
+    "apiName": "DA_Elise19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/elise.jpg"
   },
-  "Lillia": {
-    "name": "Lillia",
+  "Evelynn": {
+    "name": "Evelynn",
+    "cost": 3,
+    "traits": [
+      "K/DA",
+      "Renegade"
+    ],
+    "apiName": "DA_Evelynn19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/evelynn.jpg"
+  },
+  "Ezreal": {
+    "name": "Ezreal",
+    "cost": 2,
+    "traits": [
+      "Heartsteel",
+      "Encore"
+    ],
+    "apiName": "DA_Ezreal19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ezreal.jpg"
+  },
+  "Galio": {
+    "name": "Galio",
+    "cost": 3,
+    "traits": [
+      "Jazz",
+      "Frontman"
+    ],
+    "apiName": "DA_Galio19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/galio.jpg"
+  },
+  "Garen": {
+    "name": "Garen",
     "cost": 4,
     "traits": [
-      "Fae",
-      "Defender"
+      "Synthwave",
+      "Choreographer"
     ],
-    "apiName": "DA_18_Lillia"
+    "apiName": "DA_Garen19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/garen.jpg"
+  },
+  "Gnar": {
+    "name": "Gnar",
+    "cost": 1,
+    "traits": [
+      "Pentakill",
+      "Trickshot"
+    ],
+    "apiName": "DA_Gnar19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gnar.jpg"
+  },
+  "Gragas": {
+    "name": "Gragas",
+    "cost": 2,
+    "traits": [
+      "K/DA",
+      "Juggernaut"
+    ],
+    "apiName": "DA_Gragas19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gragas.jpg"
+  },
+  "Graves": {
+    "name": "Graves",
+    "cost": 4,
+    "traits": [
+      "Beach Pop",
+      "Renegade"
+    ],
+    "apiName": "DA_Graves19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/graves.jpg"
+  },
+  "Gwen": {
+    "name": "Gwen",
+    "cost": 5,
+    "traits": [
+      "Ionic Spark",
+      "Melodic Heart"
+    ],
+    "apiName": "DA_Gwen19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/gwen.jpg"
+  },
+  "Illaoi": {
+    "name": "Illaoi",
+    "cost": 2,
+    "traits": [
+      "Illbeats",
+      "Frontman"
+    ],
+    "apiName": "DA_Illaoi19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/illaoi.jpg"
+  },
+  "Janna": {
+    "name": "Janna",
+    "cost": 5,
+    "traits": [
+      "Windblessed",
+      "Gu Feng",
+      "Prodigy"
+    ],
+    "apiName": "DA_Janna19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/janna.jpg"
+  },
+  "Jax": {
+    "name": "Jax",
+    "cost": 2,
+    "traits": [
+      "EDM",
+      "Bodyguard",
+      "Swiftstriker"
+    ],
+    "apiName": "DA_Jax19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jax.jpg"
+  },
+  "Jhin": {
+    "name": "Jhin",
+    "cost": 4,
+    "traits": [
+      "Classical",
+      "Encore"
+    ],
+    "apiName": "DA_Jhin19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jhin.jpg"
+  },
+  "Jinx": {
+    "name": "Jinx",
+    "cost": 4,
+    "traits": [
+      "Ionic Spark",
+      "Hitmaker"
+    ],
+    "apiName": "DA_Jinx19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/jinx.jpg"
+  },
+  "K'Sante": {
+    "name": "K'Sante",
+    "cost": 3,
+    "traits": [
+      "Heartsteel",
+      "Bodyguard"
+    ],
+    "apiName": "DA_KSante19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ksante.jpg"
+  },
+  "Kai'Sa": {
+    "name": "Kai'Sa",
+    "cost": 3,
+    "traits": [
+      "K/DA",
+      "Trickshot"
+    ],
+    "apiName": "DA_Kaisa19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kaisa.jpg"
+  },
+  "Karthus": {
+    "name": "Karthus",
+    "cost": 2,
+    "traits": [
+      "Pentakill",
+      "Arcanist"
+    ],
+    "apiName": "DA_Karthus19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/karthus.jpg"
+  },
+  "Katarina": {
+    "name": "Katarina",
+    "cost": 1,
+    "traits": [
+      "Classical",
+      "Slayer"
+    ],
+    "apiName": "DA_Katarina19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/katarina.jpg"
+  },
+  "Kayle": {
+    "name": "Kayle",
+    "cost": 4,
+    "traits": [
+      "Pentakill",
+      "Swiftstriker"
+    ],
+    "apiName": "DA_Kayle19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kayle.jpg"
+  },
+  "Kayn": {
+    "name": "Kayn",
+    "cost": 1,
+    "traits": [
+      "Heartsteel",
+      "Slayer"
+    ],
+    "apiName": "DA_Kayn19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kayn.jpg"
+  },
+  "Kennen": {
+    "name": "Kennen",
+    "cost": 1,
+    "traits": [
+      "True Damage",
+      "Bodyguard"
+    ],
+    "apiName": "DA_Kennen19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kennen.jpg"
   },
   "Kobuko": {
     "name": "Kobuko",
     "cost": 1,
     "traits": [
-      "Sprykin",
-      "Brawler"
+      "Hyperpop",
+      "Frontman"
     ],
-    "apiName": "DA_18_Kobuko"
+    "apiName": "DA_Kobuko19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/kobuko.jpg"
+  },
+  "Lee Sin": {
+    "name": "Lee Sin",
+    "cost": 5,
+    "traits": [
+      "Gu Feng"
+    ],
+    "apiName": "DA_LeeSin19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lee-sin.jpg"
+  },
+  "Leona": {
+    "name": "Leona",
+    "cost": 4,
+    "traits": [
+      "K/DA",
+      "Bodyguard",
+      "Manager"
+    ],
+    "apiName": "DA_Leona19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/leona.jpg"
+  },
+  "Lillia": {
+    "name": "Lillia",
+    "cost": 1,
+    "traits": [
+      "K/DA",
+      "Bodyguard"
+    ],
+    "apiName": "DA_Lillia19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lillia.jpg"
+  },
+  "Locke": {
+    "name": "Locke",
+    "cost": 4,
+    "traits": [
+      "Rock",
+      "Swiftstriker"
+    ],
+    "apiName": "DA_Locke19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/locke.jpg"
+  },
+  "Lucian": {
+    "name": "Lucian",
+    "cost": 2,
+    "traits": [
+      "Jazz",
+      "Hitmaker",
+      "Encore"
+    ],
+    "apiName": "DA_Lucian19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lucian.jpg"
+  },
+  "Lulu": {
+    "name": "Lulu",
+    "cost": 2,
+    "traits": [
+      "Hyperpop",
+      "Choreographer"
+    ],
+    "apiName": "DA_Lulu19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lulu.jpg"
+  },
+  "Lux": {
+    "name": "Lux",
+    "cost": 2,
+    "traits": [
+      "Ionic Spark",
+      "Prodigy"
+    ],
+    "apiName": "DA_Lux19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/lux.jpg"
+  },
+  "Malzahar": {
+    "name": "Malzahar",
+    "cost": 3,
+    "traits": [
+      "Composer",
+      "Prodigy"
+    ],
+    "apiName": "DA_Malzahar19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/malzahar.jpg"
+  },
+  "Mel": {
+    "name": "Mel",
+    "cost": 4,
+    "traits": [
+      "R&B",
+      "Arcanist"
+    ],
+    "apiName": "DA_Mel19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/mel.jpg"
+  },
+  "Miss Fortune": {
+    "name": "Miss Fortune",
+    "cost": 5,
+    "traits": [
+      "8-Bit",
+      "Hitmaker"
+    ],
+    "apiName": "DA_MissFortune19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/miss-fortune.jpg"
+  },
+  "Mordekaiser": {
+    "name": "Mordekaiser",
+    "cost": 5,
+    "traits": [
+      "Pentakill"
+    ],
+    "apiName": "DA_Mordekaiser19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/mordekaiser.jpg"
+  },
+  "Nasus": {
+    "name": "Nasus",
+    "cost": 2,
+    "traits": [
+      "Classical",
+      "Bodyguard"
+    ],
+    "apiName": "DA_Nasus19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nasus.jpg"
+  },
+  "Neeko": {
+    "name": "Neeko",
+    "cost": 1,
+    "traits": [
+      "K/DA",
+      "Encore",
+      "Prodigy"
+    ],
+    "apiName": "DA_Neeko19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/neeko.jpg"
+  },
+  "Nidalee": {
+    "name": "Nidalee",
+    "cost": 5,
+    "traits": [
+      "Mariachi",
+      "Choreographer"
+    ],
+    "apiName": "DA_Nidalee19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nidalee.jpg"
+  },
+  "Nunu & Willump": {
+    "name": "Nunu & Willump",
+    "cost": 5,
+    "traits": [
+      "Disco",
+      "Frontman"
+    ],
+    "apiName": "DA_Nunu19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/nunu-willump.jpg"
+  },
+  "Olaf": {
+    "name": "Olaf",
+    "cost": 1,
+    "traits": [
+      "Pentakill",
+      "Rock",
+      "Juggernaut"
+    ],
+    "apiName": "DA_Olaf19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/olaf.jpg"
+  },
+  "Pyke": {
+    "name": "Pyke",
+    "cost": 5,
+    "traits": [
+      "Rock",
+      "Renegade"
+    ],
+    "apiName": "DA_Pyke19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/pyke.jpg"
+  },
+  "Qiyana": {
+    "name": "Qiyana",
+    "cost": 2,
+    "traits": [
+      "True Damage",
+      "Renegade"
+    ],
+    "apiName": "DA_Qiyana19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/qiyana.jpg"
+  },
+  "Rakan": {
+    "name": "Rakan",
+    "cost": 7,
+    "traits": [
+      "Boy Band",
+      "Choreographer"
+    ],
+    "apiName": "DA_Rakan19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/rakan.jpg"
+  },
+  "Rell": {
+    "name": "Rell",
+    "cost": 5,
+    "traits": [
+      "R&B",
+      "Beat Master"
+    ],
+    "apiName": "DA_Rell19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/rell.jpg"
+  },
+  "Renata Glasc": {
+    "name": "Renata Glasc",
+    "cost": 2,
+    "traits": [
+      "Classical",
+      "Choreographer"
+    ],
+    "apiName": "DA_RenataGlasc19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/renata-glasc.jpg"
+  },
+  "Renekton": {
+    "name": "Renekton",
+    "cost": 2,
+    "traits": [
+      "Beach Pop",
+      "Frontman"
+    ],
+    "apiName": "DA_Renekton19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/renekton.jpg"
+  },
+  "Samira": {
+    "name": "Samira",
+    "cost": 2,
+    "traits": [
+      "Classical",
+      "Renegade",
+      "Trickshot"
+    ],
+    "apiName": "DA_Samira19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/samira.jpg"
+  },
+  "Senna": {
+    "name": "Senna",
+    "cost": 3,
+    "traits": [
+      "True Damage",
+      "Hitmaker"
+    ],
+    "apiName": "DA_Senna19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/senna.jpg"
+  },
+  "Seraphine": {
+    "name": "Seraphine",
+    "cost": 2,
+    "traits": [
+      "Indie"
+    ],
+    "apiName": "DA_Seraphine19_Indie",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/seraphine.jpg"
+  },
+  "Sett": {
+    "name": "Sett",
+    "cost": 1,
+    "traits": [
+      "Heartsteel",
+      "Frontman"
+    ],
+    "apiName": "DA_Sett19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sett.jpg"
+  },
+  "Shyvana": {
+    "name": "Shyvana",
+    "cost": 4,
+    "traits": [
+      "Ionic Spark",
+      "Frontman"
+    ],
+    "apiName": "DA_Shyvana19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/shyvana.jpg"
+  },
+  "Smeech": {
+    "name": "Smeech",
+    "cost": 7,
+    "traits": [
+      "Jazz",
+      "Slayer"
+    ],
+    "apiName": "DA_Smeech19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/smeech.jpg"
+  },
+  "Sona": {
+    "name": "Sona",
+    "cost": 7,
+    "traits": [
+      "Producer",
+      "Collab"
+    ],
+    "apiName": "DA_Sona19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/sona.jpg"
+  },
+  "Swain": {
+    "name": "Swain",
+    "cost": 3,
+    "traits": [
+      "Rock",
+      "Arcanist",
+      "Frontman"
+    ],
+    "apiName": "DA_Swain19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/swain.jpg"
+  },
+  "Syndra": {
+    "name": "Syndra",
+    "cost": 3,
+    "traits": [
+      "Beach Pop",
+      "Choreographer"
+    ],
+    "apiName": "DA_Syndra19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/syndra.jpg"
+  },
+  "Taliyah": {
+    "name": "Taliyah",
+    "cost": 5,
+    "traits": [
+      "Beach Pop",
+      "Encore"
+    ],
+    "apiName": "DA_Taliyah19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/taliyah.jpg"
+  },
+  "Taric": {
+    "name": "Taric",
+    "cost": 1,
+    "traits": [
+      "Beach Pop",
+      "Juggernaut"
+    ],
+    "apiName": "DA_Taric19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/taric.jpg"
   },
   "Teemo": {
     "name": "Teemo",
-    "cost": 2,
-    "traits": [
-      "Sprykin",
-      "Invoker"
-    ],
-    "apiName": "DA_18_Teemo"
-  },
-  "Rammus": {
-    "name": "Rammus",
-    "cost": 3,
-    "traits": [
-      "Sprykin",
-      "Defender"
-    ],
-    "apiName": "DA_18_Rammus"
-  },
-  "Gnar": {
-    "name": "Gnar",
     "cost": 5,
     "traits": [
-      "Elderwood",
-      "Sprykin",
-      "Brawler"
+      "Hyperpop",
+      "Hype Man"
     ],
-    "apiName": "DA_18_GnarSmall"
+    "apiName": "DA_Teemo19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/teemo.jpg"
+  },
+  "Thresh": {
+    "name": "Thresh",
+    "cost": 4,
+    "traits": [
+      "Classical",
+      "Frontman"
+    ],
+    "apiName": "DA_Thresh19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/thresh.jpg"
+  },
+  "Tibbers": {
+    "name": "Tibbers",
+    "cost": 3,
+    "traits": [
+      "Ionic Spark",
+      "Bodyguard"
+    ],
+    "apiName": "DA_Tibbers19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/tibbers.jpg"
   },
   "Tristana": {
     "name": "Tristana",
-    "cost": 3,
+    "cost": 2,
     "traits": [
-      "Fae",
-      "Sprykin",
-      "Hunter"
+      "Hyperpop",
+      "Hitmaker"
     ],
-    "apiName": "DA_18_Tristana"
+    "apiName": "DA_Tristana19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/tristana.jpg"
   },
-  "Sivir": {
-    "name": "Sivir",
-    "cost": 4,
+  "Twisted Fate": {
+    "name": "Twisted Fate",
+    "cost": 5,
     "traits": [
-      "Primal",
-      "Hunter"
+      "Tango",
+      "Trickshot"
     ],
-    "apiName": "DA_18_Sivir"
-  },
-  "Vi": {
-    "name": "Vi",
-    "cost": 3,
-    "traits": [
-      "Primal",
-      "Juggernaut"
-    ],
-    "apiName": "DA_Vi18"
-  },
-  "Akali": {
-    "name": "Akali",
-    "cost": 1,
-    "traits": [
-      "Inferno",
-      "Adaptor",
-      "Ravager"
-    ],
-    "apiName": "DA_18_Akali_AD"
+    "apiName": "DA_TwistedFate19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/twisted-fate.jpg"
   },
   "Varus": {
     "name": "Varus",
     "cost": 1,
     "traits": [
-      "Inferno",
-      "Rapidfire"
+      "Rock",
+      "Encore"
     ],
-    "apiName": "DA_18_Varus"
+    "apiName": "DA_Varus19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/varus.jpg"
   },
-  "Amumu": {
-    "name": "Amumu",
+  "Vayne": {
+    "name": "Vayne",
     "cost": 4,
     "traits": [
-      "Inferno",
+      "Rock",
+      "Trickshot"
+    ],
+    "apiName": "DA_Vayne19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vayne.jpg"
+  },
+  "Vi": {
+    "name": "Vi",
+    "cost": 5,
+    "traits": [
+      "EDM",
       "Juggernaut"
     ],
-    "apiName": "DA_Amumu18"
+    "apiName": "DA_Vi19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vi.jpg"
   },
-  "Kennen": {
-    "name": "Kennen",
-    "cost": 5,
-    "traits": [
-      "Inferno",
-      "Executioner"
-    ],
-    "apiName": "DA_18_Kennen"
-  },
-  "Aphelios": {
-    "name": "Aphelios",
-    "cost": 4,
-    "traits": [
-      "Lunar",
-      "Rapidfire"
-    ],
-    "apiName": "DA_18_Aphelios"
-  },
-  "Diana": {
-    "name": "Diana",
+  "Viego": {
+    "name": "Viego",
     "cost": 3,
     "traits": [
-      "Lunar",
-      "Ravager",
-      "Vanguard"
+      "Pentakill",
+      "Choreographer",
+      "Slayer"
     ],
-    "apiName": "DA_18_Diana"
+    "apiName": "DA_Viego19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/viego.jpg"
   },
-  "Alune": {
-    "name": "Alune",
+  "Vladimir": {
+    "name": "Vladimir",
     "cost": 5,
     "traits": [
-      "Attuned",
-      "Lunar",
-      "Spellweaver"
+      "Classical",
+      "Arcanist"
     ],
-    "apiName": "DA_18_Alune"
+    "apiName": "DA_Vladimir19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/vladimir.jpg"
   },
-  "Leona": {
-    "name": "Leona",
-    "cost": 1,
+  "Wukong": {
+    "name": "Wukong",
+    "cost": 4,
     "traits": [
-      "Solar",
-      "Defender"
+      "Gu Feng"
     ],
-    "apiName": "DA_18_Leona"
+    "apiName": "DA_Wukong19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/wukong.jpg"
   },
-  "Kayle": {
-    "name": "Kayle",
-    "cost": 2,
+  "Xayah": {
+    "name": "Xayah",
+    "cost": 4,
     "traits": [
-      "Solar",
-      "Rapidfire"
+      "Gu Feng",
+      "Hitmaker"
     ],
-    "apiName": "DA_18_Kayle"
+    "apiName": "DA_Xayah19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/xayah.jpg"
   },
-  "Sejuani": {
-    "name": "Sejuani",
-    "cost": 2,
+  "Yasuo": {
+    "name": "Yasuo",
+    "cost": 4,
     "traits": [
-      "Solar",
+      "True Damage",
+      "Slayer"
+    ],
+    "apiName": "DA_Yasuo19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yasuo.jpg"
+  },
+  "Yone": {
+    "name": "Yone",
+    "cost": 4,
+    "traits": [
+      "Heartsteel",
+      "Slayer"
+    ],
+    "apiName": "DA_Yone19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yone.jpg"
+  },
+  "Yorick": {
+    "name": "Yorick",
+    "cost": 4,
+    "traits": [
+      "Pentakill",
       "Juggernaut"
     ],
-    "apiName": "DA_18_Sejuani"
+    "apiName": "DA_Yorick19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yorick.jpg"
   },
-  "Kha'Zix": {
-    "name": "Kha'Zix",
-    "cost": 3,
-    "traits": [
-      "Rival"
-    ],
-    "apiName": "DA_18_KhaZix"
-  },
-  "Rengar": {
-    "name": "Rengar",
-    "cost": 3,
-    "traits": [
-      "Rival"
-    ],
-    "apiName": "DA_18_Rengar"
-  },
-  "Kog'Maw": {
-    "name": "Kog'Maw",
-    "cost": 3,
-    "traits": [
-      "Caustic",
-      "Adaptor",
-      "Invoker"
-    ],
-    "apiName": "DA_KogMaw18_AD"
-  },
-  "Zyra": {
-    "name": "Zyra",
-    "cost": 4,
-    "traits": [
-      "Thornmaiden",
-      "Summoner"
-    ],
-    "apiName": "DA_18_Zyra"
-  },
-  "Fiddlesticks": {
-    "name": "Fiddlesticks",
-    "cost": 3,
-    "traits": [
-      "Flora Fatalis",
-      "Defender",
-      "Spellweaver"
-    ],
-    "apiName": "DA_Fiddlesticks18"
-  },
-  "Soraka": {
-    "name": "Soraka",
-    "cost": 4,
-    "traits": [
-      "Flora Fatalis",
-      "Executioner"
-    ],
-    "apiName": "DA_18_Soraka"
-  },
-  "Taric": {
-    "name": "Taric",
-    "cost": 5,
-    "traits": [
-      "Emerald Aspect",
-      "Vanguard"
-    ],
-    "apiName": "DA_Taric18"
-  },
-  "Ivern": {
-    "name": "Ivern",
-    "cost": 5,
-    "traits": [
-      "Greenfather"
-    ],
-    "apiName": "DA_18_Ivern"
-  },
-  "Lux": {
-    "name": "Lux",
-    "cost": 5,
-    "traits": [
-      "Avatar"
-    ],
-    "apiName": "DA_Lux18_Base"
-  },
-  "Alistar": {
-    "name": "Alistar",
-    "cost": 2,
-    "traits": [
-      "Elderwood",
-      "Brawler"
-    ],
-    "apiName": "DA_18_Alistar"
-  },
-  "Draven": {
-    "name": "Draven",
-    "cost": 5,
-    "traits": [
-      "Bounty Seeker"
-    ],
-    "apiName": "DA_Draven18"
-  },
-  "Elder Dragon": {
-    "name": "Elder Dragon",
-    "cost": 5,
-    "traits": [
-      "Apex Predator",
-      "Riftbeast"
-    ],
-    "apiName": "DA_18_ElderDragon"
-  },
-  "Karma": {
-    "name": "Karma",
+  "Yunara": {
+    "name": "Yunara",
     "cost": 1,
     "traits": [
-      "Blossom",
-      "Spellweaver"
+      "Ionic Spark",
+      "Swiftstriker"
     ],
-    "apiName": "DA_Karma18"
+    "apiName": "DA_Yunara19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yunara.jpg"
   },
-  "LeBlanc": {
-    "name": "LeBlanc",
-    "cost": 2,
+  "Yuumi": {
+    "name": "Yuumi",
+    "cost": 4,
     "traits": [
-      "Elderwood",
-      "Spellweaver"
+      "Illbeats",
+      "Encore"
     ],
-    "apiName": "DA_18_LeBlanc"
+    "apiName": "DA_Yuumi19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/yuumi.jpg"
   },
-  "Master Yi": {
-    "name": "Master Yi",
-    "cost": 3,
+  "Zac": {
+    "name": "Zac",
+    "cost": 4,
     "traits": [
-      "Blossom",
-      "Adaptor"
+      "Beach Pop",
+      "Juggernaut"
     ],
-    "apiName": "DA_18_MasterYi_AD"
+    "apiName": "DA_Zac19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zac.jpg"
   },
-  "Shen": {
-    "name": "Shen",
-    "cost": 2,
+  "Zeri": {
+    "name": "Zeri",
+    "cost": 5,
     "traits": [
-      "Inferno",
-      "Defender"
+      "Goth",
+      "Swiftstriker"
     ],
-    "apiName": "DA_18_Shen"
+    "apiName": "DA_Zeri19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zeri.jpg"
   },
-  "Warwick": {
-    "name": "Warwick",
-    "cost": 2,
-    "traits": [
-      "Blackthorn",
-      "Ravager"
-    ],
-    "apiName": "DA_18_Warwick"
-  },
-  "Camille": {
-    "name": "Camille",
+  "Ziggs": {
+    "name": "Ziggs",
     "cost": 1,
     "traits": [
-      "Coven",
-      "Ravager"
+      "Hyperpop",
+      "Arcanist",
+      "Swiftstriker"
     ],
-    "apiName": "DA_18_Camille"
+    "apiName": "DA_Ziggs19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/ziggs.jpg"
   },
-  "Lux (Blackthorn)": {
-    "name": "Lux (Blackthorn)",
-    "cost": 5,
+  "Zoe": {
+    "name": "Zoe",
+    "cost": 1,
     "traits": [
-      "Blackthorn",
-      "Avatar"
+      "Beach Pop",
+      "Arcanist"
     ],
-    "apiName": "DA_Lux18_Blackthorn"
-  },
-  "Lux (Blossom)": {
-    "name": "Lux (Blossom)",
-    "cost": 5,
-    "traits": [
-      "Blossom",
-      "Avatar"
-    ],
-    "apiName": "DA_Lux18_Blossom"
-  },
-  "Lux (Coven)": {
-    "name": "Lux (Coven)",
-    "cost": 5,
-    "traits": [
-      "Coven",
-      "Avatar"
-    ],
-    "apiName": "DA_18_Lux_Coven"
-  },
-  "Lux (Elderwood)": {
-    "name": "Lux (Elderwood)",
-    "cost": 5,
-    "traits": [
-      "Elderwood",
-      "Avatar"
-    ],
-    "apiName": "DA_18_Lux_Elderwood"
-  },
-  "Lux (Fae)": {
-    "name": "Lux (Fae)",
-    "cost": 5,
-    "traits": [
-      "Fae",
-      "Avatar"
-    ],
-    "apiName": "DA_18_Lux_Fae"
-  },
-  "Lux (Inferno)": {
-    "name": "Lux (Inferno)",
-    "cost": 5,
-    "traits": [
-      "Inferno",
-      "Avatar"
-    ],
-    "apiName": "DA_18_Lux_Inferno"
-  },
-  "Lux (Lunar)": {
-    "name": "Lux (Lunar)",
-    "cost": 5,
-    "traits": [
-      "Lunar",
-      "Avatar"
-    ],
-    "apiName": "DA_18_Lux_Moonbeam"
-  },
-  "Lux (Primal)": {
-    "name": "Lux (Primal)",
-    "cost": 5,
-    "traits": [
-      "Primal",
-      "Avatar"
-    ],
-    "apiName": "DA_18_Lux_Primal"
-  },
-  "Lux (Solar)": {
-    "name": "Lux (Solar)",
-    "cost": 5,
-    "traits": [
-      "Solar",
-      "Avatar"
-    ],
-    "apiName": "DA_18_Lux_Sunbeam"
-  },
-  "Mama Beak": {
-    "name": "Mama Beak",
-    "cost": 3,
-    "traits": [
-      "Riftbeast",
-      "Summoner",
-      "Rapidfire"
-    ],
-    "apiName": "DA_CrimsonRaptor18"
+    "apiName": "DA_Zoe19",
+    "imageUrl": "https://c-tft-api.op.gg/img/set/19/tft-champion/tiles/zoe.jpg"
   }
 }
